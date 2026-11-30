@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Powered Land and Proof-of-Work: AI Compute Demand, Miner Migration, and Bitcoin's Security Budget, 2027-2035"
+authors:
+  - alias: Cyphertux
+version: 1.0.0
+date-released: 2026-11-30
+repository-code: "https://github.com/cyphertux/powered-land-proof-of-work"
+license: MIT
+type: software
+keywords:
+  - Bitcoin
+  - proof-of-work
+  - security budget
+  - mining
+  - artificial intelligence
+  - data centers
+  - electricity markets
+preferred-citation:
+  type: article
+  title: "Powered Land and Proof-of-Work: AI Compute Demand, Miner Migration, and Bitcoin's Security Budget, 2027-2035"
+  authors:
+    - alias: Cyphertux
+  year: 2026
+  url: "https://github.com/cyphertux/powered-land-proof-of-work"

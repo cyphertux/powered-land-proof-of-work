@@ -1,0 +1,51 @@
+test,year,hashrate_eh_s,miner_revenue_usd,fee_share_of_revenue,attack_capital_cost_usd
+"S1 Scenario C, price halved from 2028",2026,1000.0,9918072000,0.00636,26062040816
+"S1 Scenario C, price halved from 2028",2027,906.4,10248674400,0.00636,22440296586
+"S1 Scenario C, price halved from 2028",2028,648.5,3662071462,0.01224,15253072497
+"S1 Scenario C, price halved from 2028",2029,474.7,3139654518,0.01884,10606161419
+"S1 Scenario C, price halved from 2028",2030,384.3,3464379396,0.02191,8158234276
+"S1 Scenario C, price halved from 2028",2031,347.5,3822660549,0.02496,7007505730
+"S1 Scenario C, price halved from 2028",2032,299.4,2766057805,0.04269,5736384424
+"S1 Scenario C, price halved from 2028",2033,263.4,2399482260,0.06015,4793764091
+"S1 Scenario C, price halved from 2028",2034,256.9,2655218853,0.06577,4442422069
+"S1 Scenario C, price halved from 2028",2035,270.9,2938159845,0.07132,4449751122
+"S2 Scenario C, fees of 0.25 BTC per block from 2030",2026,1000.0,9918072000,0.00636,26062040816
+"S2 Scenario C, fees of 0.25 BTC per block from 2030",2027,906.4,10248674400,0.00636,22440296586
+"S2 Scenario C, fees of 0.25 BTC per block from 2030",2028,760.0,7324142925,0.01224,17876835102
+"S2 Scenario C, fees of 0.25 BTC per block from 2030",2029,641.4,6279309036,0.01884,14332282868
+"S2 Scenario C, fees of 0.25 BTC per block from 2030",2030,627.4,7861267800,0.13793,13317396542
+"S2 Scenario C, fees of 0.25 BTC per block from 2030",2031,654.9,8647204050,0.13793,13207537050
+"S2 Scenario C, fees of 0.25 BTC per block from 2030",2032,620.6,6607979391,0.19855,11889071406
+"S2 Scenario C, fees of 0.25 BTC per block from 2030",2033,588.8,5953602600,0.24242,10715834111
+"S2 Scenario C, fees of 0.25 BTC per block from 2030",2034,603.3,6548746050,0.24242,10431184848
+"S2 Scenario C, fees of 0.25 BTC per block from 2030",2035,651.3,7203512250,0.24242,10697966326
+"S3 Scenario C, AI correction: 90 EH/s of sites return to mining in 2029-2031, premium removed",2026,1000.0,9918072000,0.00636,26062040816
+"S3 Scenario C, AI correction: 90 EH/s of sites return to mining in 2029-2031, premium removed",2027,908.1,10248674400,0.00636,22483599239
+"S3 Scenario C, AI correction: 90 EH/s of sites return to mining in 2029-2031, premium removed",2028,763.6,7324142925,0.01224,17961202690
+"S3 Scenario C, AI correction: 90 EH/s of sites return to mining in 2029-2031, premium removed",2029,696.7,6279309036,0.01884,15567252240
+"S3 Scenario C, AI correction: 90 EH/s of sites return to mining in 2029-2031, premium removed",2030,694.3,6928758792,0.02191,14738369062
+"S3 Scenario C, AI correction: 90 EH/s of sites return to mining in 2029-2031, premium removed",2031,732.0,7645321098,0.02496,14762364444
+"S3 Scenario C, AI correction: 90 EH/s of sites return to mining in 2029-2031, premium removed",2032,671.6,5532115611,0.04269,12865889468
+"S3 Scenario C, AI correction: 90 EH/s of sites return to mining in 2029-2031, premium removed",2033,614.7,4798964520,0.06015,11186776628
+"S3 Scenario C, AI correction: 90 EH/s of sites return to mining in 2029-2031, premium removed",2034,611.5,5310437706,0.06577,10572074084
+"S3 Scenario C, AI correction: 90 EH/s of sites return to mining in 2029-2031, premium removed",2035,646.7,5876319690,0.07132,10623033085
+"S4a Scenario C, no relocation (rho = 0)",2026,1000.0,9918072000,0.00636,26062040816
+"S4a Scenario C, no relocation (rho = 0)",2027,886.4,10248674400,0.00636,21945117810
+"S4a Scenario C, no relocation (rho = 0)",2028,722.6,7324142925,0.01224,16997150007
+"S4a Scenario C, no relocation (rho = 0)",2029,593.2,6279309036,0.01884,13255524791
+"S4a Scenario C, no relocation (rho = 0)",2030,547.9,6928758792,0.02191,11629914502
+"S4a Scenario C, no relocation (rho = 0)",2031,558.1,7645321098,0.02496,11254631125
+"S4a Scenario C, no relocation (rho = 0)",2032,514.0,5532115611,0.04269,9846904831
+"S4a Scenario C, no relocation (rho = 0)",2033,474.2,4798964520,0.06015,8629894276
+"S4a Scenario C, no relocation (rho = 0)",2034,481.2,5310437706,0.06577,8320797766
+"S4a Scenario C, no relocation (rho = 0)",2035,521.6,5876319690,0.07132,8567278931
+"S4b Scenario C, full relocation (rho = 1)",2026,1000.0,9918072000,0.00636,26062040816
+"S4b Scenario C, full relocation (rho = 1)",2027,926.4,10248674400,0.00636,22935475361
+"S4b Scenario C, full relocation (rho = 1)",2028,797.4,7324142925,0.01224,18756520196
+"S4b Scenario C, full relocation (rho = 1)",2029,689.6,6279309036,0.01884,15409040945
+"S4b Scenario C, full relocation (rho = 1)",2030,647.6,6928758792,0.02191,13747443322
+"S4b Scenario C, full relocation (rho = 1)",2031,649.9,7645321098,0.02496,13106844911
+"S4b Scenario C, full relocation (rho = 1)",2032,590.9,5532115611,0.04269,11321018649
+"S4b Scenario C, full relocation (rho = 1)",2033,536.9,4798964520,0.06015,9771148741
+"S4b Scenario C, full relocation (rho = 1)",2034,530.1,5310437706,0.06577,9165897550
+"S4b Scenario C, full relocation (rho = 1)",2035,556.9,5876319690,0.07132,9147170633

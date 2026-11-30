@@ -1,0 +1,26 @@
+# Third-party data: downloaded by `make data`, not redistributed
+data/raw/*.csv
+results/monthly_series.csv
+
+# Large intermediate arrays from the Monte Carlo run
+results/*.npy
+
+# LaTeX build files (the compiled paper is kept as paper/powered-land-proof-of-work.pdf)
+paper/main.pdf
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+
+# Python and OS
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# Build outputs
+dist/

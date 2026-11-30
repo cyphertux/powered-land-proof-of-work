@@ -1,0 +1,699 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sc]{mathpazo}
+\linespread{1.06}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,threeparttable}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\usepackage{xurl}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\input{tables/macros.tex}
+\input{tables/macros_rob.tex}
+\input{tables/macros_ext.tex}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+
+\title{\textbf{Powered Land and Proof-of-Work:}\\ AI Compute Demand, Miner Migration, and Bitcoin's Security Budget, 2027--2035}
+\author{Cyphertux\thanks{Independent researcher. Code, data and replication files: \url{https://github.com/cyphertux/powered-land-proof-of-work}. This version: 30 November 2026.}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Between 2024 and 2026 the largest listed Bitcoin miners announced contracts to host artificial-intelligence (AI) and high-performance computing workloads on their power sites whose stated values sum to more than USD 150 billion. We ask whether this reallocation threatens the economic foundations of Bitcoin's security. We combine a verified inventory of the AI pivot of ten listed miners at the end of the third quarter of 2026, monthly evidence on hashrate and miner revenue over 2014--2026, and a calibrated free-entry model of mining with partial adjustment, projected to 2035 under four scenarios with no-AI counterfactuals and Monte Carlo uncertainty. We estimate that hashrate closes a fraction \kappaHat{} of its gap to the revenue-implied equilibrium each year; an ARDL bounds test supports a long-run relation with a revenue elasticity close to one. Three results follow. First, in steady state an AI-capable site converts whenever the AI margin exceeds the inframarginal mining rent, a condition that does not depend on the BTC price; at observed lease rates the AI margin is about four times the rent. Second, AI competition leaves the security budget in dollars unchanged, since it is set by the protocol, the price and fees, but it lowers the hashrate that this budget buys. We report two regimes rather than a central case and a sensitivity: in the massive-migration scenario, 2033 hashrate is \effCthirtythree\% below a no-AI world if converted sites can be replaced (Monte Carlo 90\% interval \mcEffLo--\mcEffHi\%) and \effNeverC\% below if they cannot (\mcNeverLo--\mcNeverHi\%). Third, across \gridN{} combinations of price, fees, power prices, conversions and replacement, the BTC price path explains \anovaHprice\% of the variance of the logarithm of 2033 hashrate. The capital cost of a majority attack, a replacement-cost benchmark rather than the price of an actual attack, falls below USD 5 billion only with a flat or falling price, and never without AI; this holds for a threshold of 3 billion but not of 10 billion. Halvings and cheaper hardware, more than AI, drive the decline of that cost relative to market capitalization.
+
+\medskip
+\noindent\textbf{Keywords:} Bitcoin, proof-of-work, security budget, mining, artificial intelligence, data centers, electricity markets.\\
+\textbf{JEL codes:} G23, L11, L94, O33, Q41.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Proof-of-work security is bought. Each block pays a subsidy and transaction fees, miners convert that revenue into computation, and the cost of rewriting the chain rises with the computation honest miners deploy \citep{nakamoto2008,budish2025}. The subsidy halves every 210{,}000 blocks, so the dollar value of the security budget depends on the price of bitcoin and, increasingly, on fees.
+
+Since 2024 a new buyer has appeared for the main input that miners control: grid-connected, permitted, large-scale power sites. Eleven listed miners had committed about 2{,}700~MW to AI and high-performance computing (HPC) by the end of 2025, a capacity that could have powered 10 to 16\% of the network's hashrate \citep{wu2026}. By November 2026 hashrate had recorded its first year-on-year decline since the 2021 Chinese ban \citep[Glassnode data reported by][]{glassnode2026}, and the hashprice stood near 29~USD per PH/s per day \citep{hri2026nov}. The question this paper asks is the one in its title: if Bitcoin becomes the least profitable client of the energy infrastructure that made it possible, does its security weaken, by how much, and under which conditions?
+
+We make four contributions.
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{A verified inventory and audit.} We document the AI pivot of ten listed miners at the end of the third quarter of 2026, separating announced, contracted, built and operational capacity, and we audit twelve recent studies, one of which we find unreliable and one usable only with care (\cref{app:audit}).
+  \item \textbf{An estimate of the adjustment speed of hashrate.} Using monthly data from 2014 to 2026, a theory-consistent error-correction model shows that hashrate closes a fraction \kappaHat{} of its gap to the revenue-implied equilibrium each year (95\% interval \kappaLo--\kappaHi). The estimate survives an ARDL bounds test, unrestricted one-step estimation and the exclusion of 2021; more flexible cost frontiers imply faster adjustment.
+  \item \textbf{A model with three analytical results.} AI competition leaves the dollar security budget unchanged (\cref{prop:budget}); removing mining sites has transient effects when replacement capacity exists, and a permanent effect proportional to the share of converted capacity that cannot be replaced (\cref{prop:transient}); and the conversion decision of an AI-capable site does not depend on the BTC price in steady state (\cref{prop:convert}).
+  \item \textbf{Quantified scenarios.} Four scenarios to 2035, each with a no-AI counterfactual at identical prices and fees, Monte Carlo uncertainty on eight parameters, one-at-a-time sensitivities, stress tests, a variant in which converted sites cannot be replaced, and a full factorial matrix of \gridN{} combinations of price, fees, power prices, conversions and replacement.
+\end{enumerate}
+
+The main findings are as follows. AI competition reduces hashrate by \effBthirtythree\% (partial migration) to \effCthirtythree\% (massive migration) in 2033 relative to the counterfactual; across \mcN{} Monte Carlo draws the massive-migration effect has a median of \mcEffMed\% and a 90\% interval of \mcEffLo--\mcEffHi\%. When converted sites can be replaced, their volume barely matters in the long run (at most \torConvMax\% on 2035 hashrate for $\pm50\%$ on the volume), because other miners take their place, and what matters is the price of power for the marginal miner. When they cannot, the effect in the massive-migration case rises to \repCNeverEffthirtythree\% in 2033 (Monte Carlo median \mcNeverMed\%, 90\% interval \mcNeverLo--\mcNeverHi\%); the resulting scarcity raises the hashprice until, by \repCNeverParYear, mining matches AI on the marginal site, which caps further migration. Because the data cannot tell which regime will prevail, we report the two side by side throughout. The cost of a majority attack falls from about USD \atkStart{} billion today to USD 9 to 14 billion in 2033 in scenarios A to C, and below 0.5\% of market capitalization in every scenario; the halvings and cheaper hardware, more than AI, drive this fall. Across the full scenario matrix the price path dominates: it explains \anovaHprice\% of the variance of log hashrate in 2033, against \anovaHenergy\% for power prices, \anovaHconversions\% for conversions and \anovaHreplacement\% for replacement. Finally, the share of hashrate located in the United States falls in every migration scenario, from \usStart\% to between \usCthirtyfive{} and \usBthirtyfive\% by 2035 under our central allocation rule; the direction is robust, but the level is not (\geoClo{} to \geoChi\% in scenario C under alternative rules).
+
+\Cref{tab:status} separates what the paper proves, estimates, observes and assumes.
+
+\begin{table}[ht]\centering\small
+\caption{Status of the main claims}\label{tab:status}
+\begin{tabularx}{\linewidth}{Lp{3.6cm}l}
+\toprule
+Claim & Status & Where \\
+\midrule
+AI pivot of listed miners; market and geographic indicators, 2025--2026 & Observed facts, dated and sourced & \cref{sec:facts} \\
+Hashrate closes about \kappaHat{} of its gap to equilibrium per year; revenue elasticity close to one & Empirical estimate, 2014--2026 & \cref{sec:empirics} \\
+Budget invariance; transience of site removal when sites can be replaced; price-independence of conversion in steady state & Analytical results within the model & \cref{sec:model} \\
+Price, fee and power-price paths; conversion volumes; replaceability; U.S.\ allocation rule & Scenario assumptions & \cref{sec:calibration} \\
+AI effect on hashrate under two replacement regimes; attack costs; U.S.\ share in 2035; scenario matrix & Model outputs, conditional on the assumptions & \cref{sec:results,sec:uncertainty} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two caveats frame the paper. The projections are conditional on explicit price and fee paths and are not forecasts. And the model treats the BTC price as exogenous, so it cannot capture a feedback from weaker security to a lower price; \cref{sec:discussion} discusses this loop.
+
+The paper proceeds as follows. \Cref{sec:lit} reviews related work. \Cref{sec:facts} documents the state of mining and the AI pivot. \Cref{sec:empirics} estimates the adjustment speed of hashrate. \Cref{sec:model} presents the model and its propositions, \cref{sec:calibration} the calibration and scenarios, \cref{sec:results} the results and \cref{sec:uncertainty} the uncertainty analysis. \Cref{sec:discussion} discusses implications and limits, and \cref{sec:conclusion} concludes.
+
+\section{Related literature}\label{sec:lit}
+
+\paragraph{Economics of proof-of-work security.} \citet{budish2025} shows that the recurring payment to miners must be large relative to the value an attacker could extract, and distinguishes the flow cost of an attack from the stock cost of specialized capital. \citet{prat2021} build an equilibrium model in which hashrate responds to the exchange rate with investment lags under free entry, which our partial-adjustment specification mirrors. \citet{huberman2021} and \citet{easley2019} analyse how transaction fees are set and why they may not replace the subsidy. \citet{carlsten2016} show that a fee-only regime makes mining unstable, \citet{eyal2018} that strategic deviations do not require a majority, and \citet{schar2026} document fee-motivated block races in Bitcoin data from 2017 to 2025.
+
+\paragraph{The security budget after the subsidy.} The Cambridge Centre for Alternative Finance proposes a security budget health indicator and benchmarks the cost of acquiring majority hashrate at USD 24.58 billion on 4 October 2026 \citep{ccaf2026}. \citet{lim2026} stress-tests the budget through 2032 with heterogeneous miner costs. \citet{kilic2026} show that capital costs, not only electricity, protect the network. None of these studies models competition from AI for miners' power sites; the CCAF report discusses it qualitatively.
+
+\paragraph{Mining, AI and the grid.} \citet{wu2026} measures the capacity committed by listed miners to AI, \citet{nikolich2026} maps 571 U.S. data-center projects and their links to 319 mining sites, and \citet{zhang2026} discuss the economic drivers and grid impacts of the transition. \citet{voica2026} compare the technical requirements of both loads. \citet{li2026} model mining as a flexible load that can finance renewable capacity, while \citet{majumder2026} and \citet{gill2026} find that miners' demand response is weaker than often assumed and that mining raises local night-time prices. \citet{pass2026} studies proof-of-useful-work, in which the same computation could serve AI and consensus.
+
+\paragraph{Contribution.} We are not aware of a study that integrates AI competition for power sites into a security-budget model, isolates its effect with counterfactuals at identical prices, and estimates the adjustment speed of hashrate from data.
+
+\section{Background and stylized facts}\label{sec:facts}
+
+\subsection{The state of mining in late 2026}
+
+\Cref{tab:state} summarizes the market at the end of November 2026. Mining was at its least profitable since the 2024 halving: the hashprice was near its historical low, the average cash cost of listed miners exceeded the BTC price, and hashrate was falling.
+
+\begin{table}[ht]\centering\small
+\caption{Bitcoin mining at the end of 2026: observed indicators}\label{tab:state}
+\begin{tabularx}{\linewidth}{Lllc}
+\toprule
+Indicator & Value & Date & Source \\
+\midrule
+Hashrate, 7-day mean & 1{,}033 EH/s & 23 Nov 2026 & \citet{hri2026nov} \\
+Hashrate, year-on-year change & $-8\%$ & Nov 2026 & Glassnode via \citet{glassnode2026} \\
+Hashprice & 29.36 USD/PH/day & 23 Nov 2026 & \citet{hri2026nov} \\
+BTC reference price & about 61{,}600 USD & 23 Nov 2026 & Luxor via \citet{luxor2026} \\
+Fees, share of miner revenue (90 days) & 0.67\% & 4 Oct 2026 & \citet{ccaf2026} \\
+Miner revenue, 2025 / 2026 annualized & 17.04 / 12.0 USD bn & 4 Oct 2026 & \citet{ccaf2026} \\
+Cost of acquiring majority hashrate & 24.58 USD bn (1.41\% of cap.) & 4 Oct 2026 & \citet{ccaf2026} \\
+Top three / top six pools, share of blocks & 60.8\% / 83\% & 4 Oct 2026 & \citet{ccaf2026} \\
+Average cash cost, listed miners & about 75{,}500 USD per BTC & Q2 2026 & CoinShares via \citet{coinshares2026} \\
+Hashrate scheduled to leave listed miners & at least 35 EH/s & Sep 2026 & CoinShares via \citet{coinshares2026} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The AI pivot of listed miners}
+
+\Cref{tab:miners} lists the AI and HPC commitments of ten listed companies. Announced contract values exceed USD 150 billion when summed (\cref{app:contracts}), but the definitions differ (backlog, base-term value, options), so the sum is an order of magnitude rather than expected revenue. About 4~GW of IT capacity is contracted by five of them alone (Core Scientific, Galaxy, Hut~8, Riot and TeraWulf), of which about 0.75~GW was operational at the end of the third quarter of 2026. Three profiles emerge: firms leaving mining (Core Scientific, IREN, TeraWulf, Cipher), hybrids (Riot, Hut~8, CleanSpark, Bitdeer) and miners that have not signed an AI lease (MARA). Part of the transition is financed by selling bitcoin: nine firms sold about 31{,}000 BTC, roughly 69 days of issuance \citep{blockhead2026}.
+
+\begin{table}[ht]\centering\footnotesize
+\caption{AI and HPC commitments of ten listed miners, end of Q3 2026}\label{tab:miners}
+\begin{tabularx}{\linewidth}{p{2.1cm}LLL}
+\toprule
+Company & Contracted AI/HPC capacity & Most advanced stage & Bitcoin mining \\
+\midrule
+Core Scientific & 590 MW IT (CoreWeave); 485 MW billed & Operational; over USD 700 m annualized & Exit in Q4 2026 \citep{blockhead2026} \\
+IREN & Programme of about 0.3 GW IT (AI cloud) & Partly operational; AI revenue USD 200 m vs mining USD 28 m in the quarter & Exit by end 2026 \citep{iren2026} \\
+TeraWulf & 102 MW IT live, 336 MW under construction, 401 MW for Anthropic (20 years) & Partly operational; HPC 83\% of revenue & Winding down \citep{terawulf2026} \\
+Cipher & Barber Lake (20 years) and other leases & First lease revenue in Q3 2026 & Exit likely by end 2027 \citep{cipher2026} \\
+Riot & 1{,}151 MW IT, incl.\ Corsicana 910 MW (15 years) & 25 MW live; rest by mid-2028 & Continues \citep{riot2026} \\
+Hut 8 & 949 MW IT & 1{,}330 MW under construction & Through American Bitcoin \citep{hut82026} \\
+Galaxy & 526 MW IT committed by CoreWeave (Helios) & 133 MW IT live & Former mining site \citep{galaxy2026} \\
+CleanSpark & Sandersville (20 years); 1{,}818 MW contracted power & Contracted & Continues \citep{cleanspark2026} \\
+Bitdeer & Tydal (Norway, 16 years); Johor 65.1 MW & Contracted / under construction & Growing \citep{bitdeer2026} \\
+MARA & No AI lease signed; 1.9 GW energized pipeline & Announced & 71.2 EH/s; mining 96.8\% of revenue \citep{mara2026} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Two loads that are not alike}
+
+Mining and AI compete for the same input but use it differently. Mining can curtail 60 to 80\% of its load within minutes and tolerates 90 to 95\% uptime, while AI training can curtail less than 5\% and requires 99.9\% or more; rack densities are 4 to 8~kW against 40 to 100~kW; converting a mining site costs 2{,}000 to 4{,}000~USD/kW for training and 1{,}500 to 2{,}500~USD/kW for inference, while the reverse conversion costs only 300 to 800~USD/kW \citep{voica2026}. Irreversibility therefore comes from 15- to 20-year leases rather than from engineering.
+
+The flexibility of mining is also weaker than often claimed. Texan miners respond less to power prices when the hashprice is high \citep{majumder2026}, and the arrival of a mining site raised local night-time prices by 8.1~USD/MWh, or 19.9\%, across 112 U.S. facilities totalling 9{,}234.5~MW \citep{gill2026}. Texas, which hosted about half of that capacity, now faces more than 438~GW of large-load interconnection requests, about 89\% of them from data centers \citep{ercot2026}. Competition is thus concentrated in a few grids and is about high-quality interconnections more than about energy.
+
+\subsection{Geography}
+
+\Cref{tab:geo} shows that the U.S. share of hashrate fell by 2.2 points over 2026 while Russia gained 2.6 points. Hashrate Index attributes the U.S., Canadian and Emirati declines to conversions to AI and HPC \citep{hri2026q4}.
+
+\begin{table}[ht]\centering\small
+\caption{Estimated share of global hashrate by country (\%)}\label{tab:geo}
+\begin{threeparttable}
+\begin{tabular}{lccccc}
+\toprule
+ & Q4 2025 & Q1 2026 & Q2 2026 & Q3 2026 & Q4 2026 \\
+\midrule
+United States & 37.8 & 37.5 & 37.4 & 36.7 & 35.6 \\
+Russia & 15.5 & 16.4 & 16.9 & 17.2 & 18.1 \\
+China & 14.1 & 11.7 & 12.0 & 12.2 & 11.7 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Source: Hashrate Index, Global Hashrate Heatmap, quarterly editions \citep{hri2026q4}. Country shares are estimated from pool geolocation, not measured. China in Q4 2026 is derived from the reported combined share of the top three countries (65.4\%).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Empirical evidence: hashrate and miner revenue, 2014--2026}\label{sec:empirics}
+
+\subsection{Data}
+
+We use the Coin Metrics community data \citep{coinmetrics}, daily from January 2014 to April 2026 (\nMonths{} months after monthly averaging). Miner revenue is issuance plus fees, both in U.S. dollars; hashrate is the Coin Metrics estimate in EH/s. \Cref{fig:history} shows both series. Fees averaged \feeShareMean\% of miner revenue, peaked at \feeShareMax\% in December 2017 and exceeded 5\% in only \feeMonthsFive{} of the \nMonths{} months. Annualized miner revenue fell from \revMcapFirst\% to \revMcapLast\% of market capitalization over the period.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{figures/fig_history.pdf}
+\caption{Hashrate, miner revenue and the fee share, January 2014 to April 2026. Monthly means of daily data; dotted lines mark halvings. Source: Coin Metrics.}\label{fig:history}
+\end{figure}
+
+\subsection{Specification}
+
+Under free entry the long-run hashrate is proportional to revenue divided by the cost per unit of hashrate (\cref{sec:model}). With a cost that trends down with hardware efficiency, the log hashprice $x_t=\ln R_t-\ln H_t$ should be stationary around a trend and hashrate should correct deviations from it. We estimate
+\begin{equation}\label{eq:ecm}
+\Delta \ln H_t = \alpha + \beta t + \kappa_m\,x_{t-1} + \sum_{i=1}^{2}\phi_i \Delta \ln H_{t-i} + \psi\, \Delta \ln R_{t-1} + \delta D^{\text{China}}_t + \varepsilon_t,
+\end{equation}
+where $D^{\text{China}}$ marks June to August 2021, when the Chinese ban removed hashrate for reasons unrelated to revenue. Standard errors are heteroskedasticity and autocorrelation consistent \citep{newey1987}. The coefficient $\kappa_m$ is the monthly speed of adjustment; the annual speed is $\kappa=1-(1-\kappa_m)^{12}$.
+
+\Cref{eq:ecm} imposes a unit long-run elasticity of hashrate to revenue, as the model implies. Augmented Dickey--Fuller tests do not reject a unit root in either log level but reject it in first differences. An unrestricted Engle--Granger test of $\ln H_t$ on $\ln R_t$ and a linear trend does not find cointegration ($p=\egP$; estimated elasticity \lrB, standard error \lrBse) \citep{engle1987}. The two-step test is, however, known to lack power when the short-run dynamics are left out of the static regression \citep{kremers1992}, and an augmented Dickey--Fuller test with trend rejects a unit root in the log hashprice at the 10\% level ($p=\adfXp$). \Cref{sec:robust} therefore tests the long-run relation with the bounds procedure of \citet{pesaran2001}, which does not require knowing whether the series are $I(0)$ or $I(1)$, and estimates the adjustment speed without the unit-elasticity restriction.
+
+\subsection{Results}
+
+\Cref{tab:ecm} reports the estimates. The monthly adjustment speed is \kappaMonthly{} ($t=\kappaT$), or \kappaHat{} per year, with a 95\% interval of \kappaLo{} to \kappaHi. The estimate is stable across a quadratic trend and sub-samples starting in 2016 or 2018 (\kappaRobLo{} to \kappaRobHi). We use $\kappa=\kappaHat$ as the central calibration and the 95\% interval in the Monte Carlo analysis. The estimate does not support causal claims about price and hashrate, and we make none; it measures how quickly mining capacity follows revenue.
+
+\begin{table}[ht]\centering\small
+\caption{Speed of adjustment of hashrate to miner revenue: error-correction estimates}\label{tab:ecm}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+Specification & $\kappa_m$ & (s.e.) & $t$ & Annual $\kappa$ & 95\% interval & $N$ \\
+\midrule
+\tabinput{tables/ecm.tex}
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Dependent variable: $\Delta\ln H_t$, monthly. All regressions include a constant, two lags of $\Delta\ln H$, one lag of $\Delta\ln R$ and a dummy for June--August 2021. Newey--West standard errors with six lags.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Robustness}\label{sec:robust}
+
+\Cref{tab:robust} reports four groups of checks.
+
+\paragraph{Long-run relation.} With lag orders selected by the Akaike criterion, the bounds $F$-statistic of \citet{pesaran2001} is \bdF, above the upper bound of the 0.1\% critical value (\bdUpperNineNineNine) for a model with unrestricted intercept and trend: the null of no level relationship is rejected. The implied long-run elasticity of hashrate to revenue is \bdEl, close to the value of one that free entry implies, and the adjustment speed is \bdSpeed{} per year. Step dummies at the three halvings and the 2021 dummy leave the conclusion unchanged ($F=\bdFb$, elasticity \bdElb, speed \bdSpeedb). Estimated in one step, with the short-run dynamics in the same regression, the unrestricted error-correction model gives an elasticity of \uEl{} and a speed of \uKappa. The slower and less precise two-step estimate (last row) rests on a static first stage whose elasticity, \lrB, is sensitive to the specification and may suffer from finite-sample bias when the short-run dynamics are left out \citep{kremers1992}.
+
+\paragraph{Cost frontier.} Replacing the linear trend with slopes that change at each halving, or with natural cubic splines in time, raises the restricted estimate to \flexLo--\flexHi. These frontiers absorb part of the cyclical variation of the hashprice, so they measure a faster closing of a smaller gap. Without the elasticity restriction they also absorb part of the long-run effect of revenue (elasticities of \uflexElLo{} to \uflexElHi), a sign that flexible trends and revenue are hard to separate in \nMonths{} months. The linear frontier is the conservative choice for our purpose, since a slower adjustment makes conversion shocks more persistent.
+
+\paragraph{Stability.} Excluding May to December 2021 gives \noTwentyOne. Over rolling six-year windows the estimate falls from \rollFirst{} for 2014--2019 to \rollPenult{} and \rollLast{} for the windows that start in 2019 and 2020, where it is no longer significant ($t=\rollPenultT$ and $\rollLastT$). Adjustment may have slowed as the network grew, or these windows may be too short and too dominated by the 2021 shock; the Monte Carlo range of \kappaLo{} to \kappaHi{} covers both readings.
+
+\paragraph{A natural experiment.} The 2021 Chinese ban removed sites, not revenue. Monthly hashrate fell by \chinaDrop\% between May and July 2021 (from \chinaPre{} to \chinaTrough~EH/s), recovered half of the loss within \chinaHalf{} months and all of it within \chinaFull. Displaced machines found sites in North America and Central Asia within months: this is the free-replacement case of \cref{prop:transient}. Whether such spare capacity exists when AI competes for the same interconnections is the question \cref{sec:replace} takes up.
+
+\paragraph{Diagnostics.} \Cref{app:diag} reports the details. The residuals of the baseline model show no autocorrelation (Breusch--Godfrey test with 12 lags, $p=\bgP$; Ljung--Box, $p=\lbP$) and a CUSUM test finds no parameter instability ($p=\cusumP$). They are not normal (Jarque--Bera $p<0.001$), reflecting a few large monthly shocks, which is why all inference uses heteroskedasticity- and autocorrelation-consistent errors. The Akaike and Bayesian criteria select ARDL orders \aicOrder{} and \bicOrder; orders with one lag of $\ln H$ leave autocorrelated residuals. Across the \nOrders{} orders with two to four lags, the annual speed lies between \gridSpeedLo{} and \gridSpeedHi{} and the elasticity between \gridElLo{} and \gridElHi; the bounds test rejects the null at 5\% in \nRejFive{} of them and is inconclusive in the other \nInconclusive, all with four lags of $\ln H$. The delta-method 95\% interval of the ARDL(2,2) elasticity, \elLo{} to \elHi, contains one but is wide: the data support the unit restriction without pinning the elasticity down. Allowing the speed to change at each halving gives lower point estimates afterwards (\brkOnePre{} to \brkOnePost{} in 2016, \brkTwoPre{} to \brkTwoPost{} in 2020, \brkThreePre{} to \brkThreePost{} in 2024), but none of the differences is significant at 5\% ($p=\brkOneP$, \brkTwoP{} and \brkThreeP), in line with the rolling windows.
+
+\paragraph{Sensitivity of the main result.} The AI effect barely depends on $\kappa$. Holding everything else at its central value, the effect on 2033 hashrate in scenario C is $-\kSensOneZero\%$ with $\kappa=0.10$, $-\kSensTwoOne\%$ with $\kappa=0.21$ (the two-step estimate), $-\effCthirtythree\%$ with $\kappa=\kappaHat$ and $-\kSensEightZero\%$ with $\kappa=0.80$: a slower adjustment delays both the loss from conversions and the recovery of the counterfactual.
+
+\begin{table}[ht]\centering\small
+\caption{Robustness of the adjustment speed of hashrate}\label{tab:robust}
+\begin{threeparttable}
+\begin{tabularx}{\linewidth}{Lcccc}
+\toprule
+Specification & Annual $\kappa$ & 95\% interval & Long-run elasticity & Bounds $F$ \\
+\midrule
+\tabinput{tables/robust.tex}
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}\footnotesize
+\item Monthly data, January 2014 to April 2026; Newey--West standard errors with six lags. ARDL lag orders selected by the Akaike criterion (at most six); bounds test with unrestricted intercept and trend, 0.1\% upper critical value \bdUpperNineNineNine. Spline frontiers are natural cubic regression splines in time. The intervals of the ARDL rows are built from the standard error of the coefficient on $\ln H_{t-1}$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Model}\label{sec:model}
+
+\subsection{Mining under free entry}
+
+Time is annual, $t=2026,\dots,2035$. Hashrate $H$ is measured in TH/s in the equations and reported in EH/s ($1~\text{EH/s}=10^6$~TH/s). Miners receive $N=52{,}560$ blocks per year, each paying a subsidy $s_t$ and fees $f_t$ in BTC, at an average price $P_t$:
+\begin{equation}\label{eq:revenue}
+R_t = N\,(s_t+f_t)\,P_t .
+\end{equation}
+The subsidy halves in about April 2028 and April 2032; annual averages weight the two regimes. The marginal entrant uses hardware with efficiency $e_t$ (J/TH) bought at $k_t$ (USD/TH), pays $p_t$ (USD/MWh) for power with uptime $u$, other cash costs equal to a share $o$ of power costs, and amortizes hardware over $L$ years at rate $r$. Its full cost per TH/s and year, in USD, is
+\begin{equation}\label{eq:cost}
+c_t = \frac{e_t \cdot 8.76 \cdot u \cdot p_t}{1000}\,(1+o) + k_t\,\mathrm{CRF}(r,L), \qquad \mathrm{CRF}(r,L)=\frac{r}{1-(1+r)^{-L}} .
+\end{equation}
+Free entry pushes hashrate towards the level at which costs absorb a share $\theta<1$ of revenue, the remainder being inframarginal rent:
+\begin{equation}\label{eq:hstar}
+H^*_t = \frac{\theta\,R_t}{c_t}.
+\end{equation}
+Hardware is sunk, so hashrate adjusts gradually:
+\begin{equation}\label{eq:adjust}
+H_t = H_{t-1} + \kappa\,\bigl(H^*_t - L_t - H_{t-1}\bigr) - (1-\rho)\,\mathrm{Conv}_t , \qquad L_t = \lambda\,(1-\rho)\sum_{s<t}\mathrm{Conv}_s ,
+\end{equation}
+where $\mathrm{Conv}_t$ is hashrate on sites converted to AI in year $t$, $\rho$ the share of that hashrate relocated elsewhere within the year, and $L_t$ the converted capacity that cannot be replaced at comparable cost, a share $\lambda\in[0,1]$ of the converted sites not relocated. With $\lambda=0$, the central case, any converted site can eventually be replaced by a new one at the marginal cost $c_t$. With $\lambda=1$ it is lost for good, because the interconnection, permits and land it offered have no substitute within the horizon. The simulation code bounds hashrate below by 50~EH/s; the bound never binds (the lowest value in all the simulations reported here is about \minHall~EH/s), and we ignore it in what follows.
+
+\subsection{AI competition}
+
+AI enters through two channels. Conversions remove sites (\cref{eq:adjust}). In addition, AI absorbs the cheapest high-quality interconnections and adds to electricity demand, which raises the price of power for the marginal miner:
+\begin{equation}\label{eq:power}
+p_t = p_{2026}\,(1+g)^{t-2026} + \pi_t ,
+\end{equation}
+where $g$ is the growth rate of power prices and $\pi_t$ an AI premium. Without AI, $g=1.5\%$ per year and $\pi_t=0$. In the migration scenarios AI raises both: $g$ rises to 2\% (scenario B) or 2.5\% (C and D), and $\pi_t$ reaches 5 or 10~USD/MWh. A gross megawatt leased to an AI tenant under a triple-net lease (the tenant pays for power) yields an annual economic margin
+\begin{equation}\label{eq:vai}
+V_{AI} = 12{,}000\,\ell\,\eta\,(1-o_{AI}) - K_{AI}\,\eta\,\mathrm{CRF}(r_{AI},n),
+\end{equation}
+with $\ell$ the rent in USD per kW of IT capacity per month, $\eta$ the IT capacity per gross megawatt, $o_{AI}$ non-power operating costs as a share of rent, and $K_{AI}$ the conversion capex per IT megawatt.
+
+\subsection{Security metrics}
+
+The security budget is $R_t$. Following \citet{ccaf2026}, the capital cost of acquiring majority hashrate is
+\begin{equation}\label{eq:attack}
+A_t = \tfrac{51}{49}\,H_t\cdot k^{att}_{2026}\cdot \frac{k_t}{k_{2026}},
+\end{equation}
+with $k^{att}_{2026}=25.04$~USD/TH, the value that reproduces the CCAF benchmark of USD 24.58 billion for 943~EH/s. The flow cost of running that hashrate for a day, in USD, is $F_t=\tfrac{51}{49}H_t\,e_t\cdot 24\cdot p_t/10^{6}$ (energy in Wh, price in USD/MWh). Geography follows a mechanical rule. The U.S. share starts at \usStart\%; 80\% of converted hashrate is located in the United States and the relocated part settles elsewhere; 25\% of new entry is American; and exits are spread in proportion to current shares.
+
+\subsection{Analytical results}
+
+\begin{proposition}[Budget invariance]\label{prop:budget}
+For given paths of $P_t$, $s_t$ and $f_t$, the security budget $R_t$ does not depend on conversions $\mathrm{Conv}_t$ or on the AI premium $\pi_t$.
+\end{proposition}
+\begin{proof}
+$R_t$ in \cref{eq:revenue} depends only on $N$, $s_t$, $f_t$ and $P_t$.
+\end{proof}
+
+\begin{remark}
+The result is an accounting identity once the price is exogenous. It matters because the debate often conflates the security budget, which AI does not touch, with the hashrate it buys, which AI affects. If weaker security lowered the price, AI would affect the budget through that channel; we discuss this in \cref{sec:discussion}.
+\end{remark}
+
+\begin{proposition}[Site removal and replacement]\label{prop:transient}
+Let the path of $H^*_t$ be given and $0<\kappa\le 1$. A one-time conversion of size $C$ in year $t_0$ lowers hashrate in year $t_0+j$ by $(1-\rho)\,C\,\bigl[\lambda+(1-\lambda)(1-\kappa)^{j}\bigr]$ for $j\ge 0$. With free replacement ($\lambda=0$) the effect vanishes as $j\to\infty$, and removing sites changes long-run hashrate only through $c_t$, that is, through the price of power for the marginal miner. With $\lambda>0$ a permanent loss of $\lambda(1-\rho)C$ remains.
+\end{proposition}
+\begin{proof}
+Let $\tilde H_t$ be the path without the conversion, $D_t=H_t-\tilde H_t$ and $a=(1-\rho)C$. The two paths share $H^*_t$; their values of $L_t$ coincide up to $t_0$ and differ by $\lambda a$ afterwards. Subtracting the two versions of \cref{eq:adjust} gives $D_{t_0}=-a$ and $D_t=(1-\kappa)D_{t-1}-\kappa\lambda a$ for $t>t_0$. The expression $D_{t_0+j}=-a[\lambda+(1-\lambda)(1-\kappa)^j]$ satisfies both: it equals $-a$ at $j=0$, and $(1-\kappa)\bigl(-a[\lambda+(1-\lambda)(1-\kappa)^{j-1}]\bigr)-\kappa\lambda a=-a[\lambda+(1-\lambda)(1-\kappa)^j]$.
+\end{proof}
+
+\begin{remark}
+The proposition makes explicit a tension in the argument. Treating grid-connected sites as scarce is a case for $\lambda>0$, while free entry, the force that limits the effect of AI, assumes $\lambda=0$. The 2021 episode (\cref{sec:robust}) shows that machines can be relocated quickly when spare sites exist; it does not show that sites with the same interconnection, permits and scale can be found when AI competes for them. We therefore treat $\lambda=0$ and $\lambda=1$ as two regimes that bound the effect and report both, with $\lambda=0.5$ in between (\cref{sec:replace}).
+\end{remark}
+
+\begin{proposition}[Conversion is independent of the price in steady state]\label{prop:convert}
+In steady state ($H_t=H^*_t$), a mining site with the marginal cost $c_t$ earns a rent per megawatt of $\frac{1-\theta}{\theta}\,c_t\,\frac{10^6}{e_t}$. A site that can be leased to AI converts if and only if $V_{AI}$ exceeds this rent. The condition does not involve $P_t$.
+\end{proposition}
+\begin{proof}
+A megawatt of mining load runs $10^6/e_t$ TH/s. In steady state $R_t/H_t=c_t/\theta$ per TH/s and year, so mining revenue per megawatt is $\frac{c_t}{\theta}\frac{10^6}{e_t}$ and cost per megawatt is $c_t\frac{10^6}{e_t}$. The difference is the stated rent. The site converts if the AI margin $V_{AI}$, which does not depend on $P_t$, exceeds the mining rent. A higher price raises $R_t$ and therefore $H^*_t$, but leaves $R_t/H^*_t=c_t/\theta$ unchanged.
+\end{proof}
+With $\lambda>0$ the steady state is $H^*_t-L_t$ rather than $H^*_t$: the hashprice then exceeds $c_t/\theta$ and the mining rent grows with the capacity lost, which is the force that caps migration in \cref{sec:replace}.
+
+\begin{corollary}\label{cor:parity}
+Define the parity hashprice $HP^*_t$ at which a megawatt earns the same in mining as under an AI lease:
+\begin{equation}\label{eq:parity}
+HP^*_t = \frac{V_{AI} + c_t\,10^6/e_t}{365\cdot 1000/e_t}\quad\text{USD per PH/s per day.}
+\end{equation}
+Whenever $V_{AI}$ exceeds the steady-state rent, $HP^*_t$ lies above the steady-state hashprice $c_t\,10^3/(365\,\theta)$, and mining can match AI on an AI-capable site only while hashrate is below its equilibrium level, for instance after a price rise.
+\end{corollary}
+
+With the 2026 calibration the steady-state rent is about USD \rentMW{} thousand per megawatt and year, against $V_{AI}\approx$ USD \vai{} million: the AI margin is about four times the rent. The binding constraints on migration are therefore on the AI side: lease rates, capex, and the number of sites AI tenants want.
+
+\section{Calibration and scenarios}\label{sec:calibration}
+
+\Cref{tab:params} lists the central parameters. The adjustment speed comes from \cref{sec:empirics}; the attack-cost scale from \citet{ccaf2026}; power and hardware costs from industry sources; AI economics from company filings.
+
+\begin{table}[ht]\centering\small
+\caption{Central calibration}\label{tab:params}
+\begin{tabularx}{\linewidth}{lcL}
+\toprule
+Parameter & Value & Basis \\
+\midrule
+Starting hashrate $H_{2026}$ & 1{,}000 EH/s & 1{,}033 EH/s, 7-day mean, 23 Nov 2026 \citep{hri2026nov} \\
+Marginal power price $p_{2026}$ & 45 USD/MWh & Median of the CCAF miner survey \citep{ccaf2026} \\
+Entrant efficiency $e_{2026}$ & 15 J/TH, $-6\%$ per year & Current generation; 9.45 J/TH already shipped \citep{bitdeer2026} \\
+Hardware price $k_{2026}$ & 15 USD/TH, $-5\%$ per year & Market quotes, late 2026 \\
+Other cash costs $o$ & 23\% of power & Power is 81.1\% of cash costs \citep{ccaf2026} \\
+Uptime $u$; hardware life $L$; rate $r$ & 95\%; 4 years; 10\% & Assumptions \\
+Power price growth $g$ & 1.5\% per year & 2\% in B, 2.5\% in C and D (\cref{eq:power}) \\
+Cost share $\theta$ & 0.90 & Inframarginal rent of 10\% \\
+Adjustment speed $\kappa$ & \kappaHat{} per year & \Cref{tab:ecm} \\
+Relocated share $\rho$ & 0.5 & Assumption \\
+Non-replaceable share $\lambda$ & 0 and 1 & Two regimes; 0.5 in \cref{sec:replace} \\
+U.S. share of hashrate, 2026 & \usStart\% & \citet{hri2026q4} \\
+AI rent $\ell$ & 140 USD/kW IT/month & Between about 120 (Core Scientific) and 165 (Riot) \\
+IT per gross MW $\eta$ & 0.70 & 133 MW IT on about 200 MW at Helios \citep{galaxy2026} \\
+AI capex $K_{AI}$ & 8 USD m per MW IT & 6 (powered land) to 12 (Tier 3) \citep{riot2026} \\
+AI cost of capital; lease term & 10\%; 15 years & Observed leases of 15 to 20 years \\
+Attack hardware cost $k^{att}_{2026}$ & 25.04 USD/TH & Reproduces the CCAF benchmark \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Scenarios.} \Cref{tab:scen} defines four scenarios. Prices and fees are assumptions, not forecasts. Scenarios B and C share the same prices and fees, so that their difference isolates the intensity of migration. Cumulative conversions reach at most 260~EH/s, our estimate of the stock of AI-capable mining sites (about 60\% of U.S. hashrate plus Canada, the Gulf and the Nordics). Each scenario has a counterfactual without AI: the same prices and fees, no conversions, no AI premium and power prices growing at the baseline 1.5\% per year (A0, B0 for B and C, D0). We treat a megawatt of mining load and a gross megawatt of an AI site as the same site capacity; ignoring the cooling and electrical overhead of mining slightly overstates mining revenue per megawatt, which works against our conclusions.
+
+\begin{table}[ht]\centering\small
+\caption{Scenario assumptions}\label{tab:scen}
+\begin{threeparttable}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{BTC price (USD)} & \multicolumn{2}{c}{Fees (BTC/block)} & Conversions & Power price \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Scenario & 2027 & 2035 & 2027 & 2035 & 2027--35 (EH/s) & 2035 (USD/MWh) \\
+\midrule
+\tabinput{tables/scenarios_assumptions.tex}
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Prices grow by about 15\% per year in A and 10\% in B and C. In D the price falls to 45{,}000 USD in 2029 and then grows by 5\% per year. Power prices grow by 1.5\% per year in A, 2\% in B and 2.5\% in C and D, plus an AI premium that reaches 5 USD/MWh in B and 10 USD/MWh in C and D.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Results}\label{sec:results}
+
+\subsection{AI against mining, per megawatt}
+
+\Cref{tab:permw} compares one megawatt under both uses. A new mining megawatt loses about \mwLoss{} USD million per year at the November 2026 hashprice once hardware is amortized; a leased megawatt earns about \vai. Published estimates agree on the order of magnitude: about 1.5 USD million of annual profit per megawatt for AI against 0.5 for mining before capex \citep[CoinShares data reported by][]{coinshares2026}, and a revenue ratio of 1.8 to 2.4 \citep{blockhead2026}.
+
+\begin{table}[ht]\centering\small
+\caption{Annual economics of one megawatt (USD million)}\label{tab:permw}
+\begin{tabularx}{\linewidth}{L*{5}{>{\centering\arraybackslash}p{1.5cm}}}
+\toprule
+Use & Revenue & Cash costs & Cash margin & Capex annuity & Economic margin \\
+\midrule
+\tabinput{tables/permw.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Cref{tab:thresholds} gives the parity hashprice of \cref{eq:parity} in 2027. In the central case it is \hpCentral{} USD/PH/day, which at 1{,}000 EH/s and with fees of 0.02 and 0.03 BTC per block corresponds to a BTC price of about \pPre{} thousand USD before the 2028 halving and \pPost{} thousand after it. In every scenario and every year, the simulated hashprice (\hpEqLo{} to \hpEqHi{} USD) stays below the parity hashprice of the same year (\hpParLo{} to \hpParHi{} USD), at most \hpRatioMax\% of it, as \cref{cor:parity} suggests. On the AI side, the margin vanishes below a rent of about \leaseBE{} USD/kW IT/month: \leaseBElo{} to \leaseBEhi{} for a capex of 6 to 12 USD million per MW IT, and \leaseBErLo{} to \leaseBErHi{} for a cost of capital of 8 to 12\%, against observed rents of about 120 to 165.
+
+\begin{table}[ht]\centering\small
+\caption{Parity hashprice in 2027 (USD per PH/s per day), with the marginal miner's cost of scenario C}\label{tab:thresholds}
+\begin{tabular}{lccc}
+\toprule
+AI rent (USD/kW IT/month) & Capex 6 & Capex 8 & Capex 12 \\
+ & \multicolumn{3}{c}{(USD million per MW IT)} \\
+\midrule
+\tabinput{tables/thresholds.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hashrate}
+
+\Cref{fig:scenarios} and \cref{tab:results} report the trajectories. All paths fall at first: at 60{,}000 USD the network is above its equilibrium (about \Hstar{} EH/s), and the 2028 halving halves the subsidy. Relative to the counterfactual at identical prices, AI lowers hashrate in 2033 by \effAthirtythree\% (A), \effBthirtythree\% (B), \effCthirtythree\% (C) and \effDthirtythree\% (D). In scenario D hashrate falls by \dropDthirtythree\% between 2026 and 2033, against \dropDzerothirtythree\% without AI. Switching on one channel at a time in scenario C shows where the 2033 effect comes from: conversions alone lower hashrate by \decConvThirtythree\%, and the higher power price alone by \decPowThirtythree\% (of which \decGrowthThirtythree{} points from faster growth and the rest from the premium). By 2035 the contribution of conversions falls to \decConvThirtyfive\%, as \cref{prop:transient} predicts, while that of the power price rises to \decPowThirtyfive\%.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{figures/fig_scenarios.pdf}
+\caption{Hashrate by scenario, 2026--2035. Panel (a): central paths; shaded bands are the 5th to 95th percentiles of \mcN{} Monte Carlo draws for scenario C and for its counterfactual B0. Panel (b): distribution of the AI effect on 2033 hashrate, C relative to B0 with identical parameter draws.}\label{fig:scenarios}
+\end{figure}
+
+\begin{table}[ht]\centering\footnotesize
+\caption{Scenario results}\label{tab:results}
+\begin{threeparttable}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{L*{3}{>{\centering\arraybackslash}p{0.65cm}}*{2}{>{\centering\arraybackslash}p{1.25cm}}*{3}{>{\centering\arraybackslash}p{1.2cm}}}
+\toprule
+ & \multicolumn{3}{c}{Hashrate (EH/s)} & \multicolumn{2}{c}{AI effect 2033 (\%)} & Revenue & Fee share & U.S. share \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Scenario & 2029 & 2033 & 2035 & sites replaced & not replaced & 2033 (USD bn) & 2035 (\%) & 2035 (\%) \\
+\midrule
+\tabinput{tables/scenarios_results.tex}
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}\footnotesize
+\item AI effect: hashrate relative to the counterfactual with identical prices and fees, no conversions, no AI premium and baseline growth of power prices (A0 for A, B0 for B and C, D0 for D), with converted sites replaceable ($\lambda=0$) or not ($\lambda=1$). Hashrate, revenue and shares are for $\lambda=0$. The near-zero U.S. share in D is an artefact of the allocation rule and should be read as marginal.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Security budget}
+
+As \cref{prop:budget} states, B and C have the same revenue (\cref{fig:revenue}). No scenario recovers the 17 USD billion earned by miners in 2025. Keeping the dollar value of the subsidy constant would require prices to grow by about 19\% per year \citep{ccaf2026}. Fees reach 16\% of revenue by 2035 only in scenario A. Relative to market capitalization, the budget falls from about \budgetBpsStart{} basis points in 2026 to \budgetBpsLo{}--\budgetBpsHi{} in 2033 in every scenario, below the 0.5 to 1.5\% range cited as a reference by \citet{ccaf2026}.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.62\linewidth]{figures/fig_revenue.pdf}
+\caption{Miner revenue by scenario, 2026--2035. Scenarios B and C coincide. Dotted lines mark halvings; the dashed line is observed 2025 revenue \citep{ccaf2026}.}\label{fig:revenue}
+\end{figure}
+
+\subsection{Cost of attack}
+
+\Cref{tab:attack} reports the cost of a majority attack. The capital cost falls from about USD \atkStart{} billion in 2026 to USD \atkCthirtythree{} billion in 2033 in scenario C and USD \atkDthirtythree{} billion in D. AI accounts for USD \atkGapC{} billion of the gap between C and its counterfactual in 2033 (\atkGapCpct\%); without AI the cost would still fall by \atkDropBzero\% because of the 2032 halving, cheaper hardware and a starting hashrate above equilibrium. Relative to market capitalization the cost falls from \atkMcapStart\% to below 0.5\% in every scenario.
+
+\begin{table}[ht]\centering\small
+\caption{Cost of a majority attack}\label{tab:attack}
+\begin{tabularx}{\linewidth}{Lccccc}
+\toprule
+ & \multicolumn{2}{c}{Capital cost} & Capital cost & Energy cost & Revenue \\
+ & \multicolumn{2}{c}{(USD bn)} & / market cap. & (USD m/day) & / market cap. \\
+\cmidrule(lr){2-3}
+Scenario & 2029 & 2033 & 2033 (\%) & 2033 & 2033 (bp) \\
+\midrule
+\tabinput{tables/attack.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These figures measure the cost of buying hardware and power at market prices, a replacement-cost benchmark: an actual attacker would also face limits on ASIC production, inventories, market liquidity and available power, so the benchmark indexes the economic barrier rather than pricing an attack. Nor is buying hashrate the most plausible attack vector. Three pools produce 60.8\% of blocks and six produce 83\% \citep{ccaf2026}; strategic deviations need less than a majority \citep{eyal2018}; and fee differences between adjacent blocks already trigger block races, although rarely, in 284 of 412{,}804 blocks \citep{schar2026}. Their incentive grows as the subsidy shrinks \citep{carlsten2016}, independently of AI. Nor does useful work change the picture: the cost of attacking a proof-of-useful-work system remains tied to the block reward \citep{pass2026}.
+
+\subsection{Geography}
+
+The U.S. share of hashrate falls from \usStart\% to \usBthirtyfive\% (B) and \usCthirtyfive\% (C) by 2035, against \usBzerothirtyfive\% without AI. These levels rest on a mechanical allocation rule with two parameters that the data do not pin down (\cref{sec:model}). Among the sites named in \cref{tab:miners}, all but Tydal (Norway) and Johor (Malaysia) are in the United States, which supports a high U.S. share of conversions; the U.S. share of new entry has no direct counterpart in the data. \Cref{tab:geosens} varies both: with 60 to 100\% of conversions and 10 to 40\% of entry in the United States, the 2035 share ranges from \geoClo{} to \geoChi\% in scenario C and from \geoBlo{} to \geoBhi\% in scenario B, against \geoBzlo{} to \geoBzhi\% without AI. The direction is robust; the level is not, and the central values should be read as illustrative.
+
+\begin{table}[ht]\centering\small
+\caption{U.S. share of hashrate in 2035 under alternative allocation rules (\%)}\label{tab:geosens}
+\begin{tabular}{cccccc}
+\toprule
+U.S. share of conversions & U.S. share of new entry & B & C & B0 (no AI) \\
+\midrule
+\tabinput{tables/geo_sens.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Growth moves to jurisdictions where AI tenants are scarce. The main consequence is a loss of transparency, since listed U.S. miners disclose their capacity and their successors rarely do, and a larger share of hashrate under states able to coerce miners, which matters more for censorship than for a purchased majority.
+
+\subsection{When converted sites cannot be replaced}\label{sec:replace}
+
+\Cref{tab:replace} compares the two replacement regimes and two intermediate cases. If half of the converted capacity cannot be replaced ($\lambda=0.5$), the AI effect on 2033 hashrate rises from \repCFreeEffthirtythree{} to \repCHalfEffthirtythree\% in scenario C. If none of it can ($\lambda=1$), the effect reaches \repCNeverEffthirtythree\% in 2033 and \repCNeverEffthirtyfive\% in 2035, and the capital cost of a majority attack in 2033 falls to USD \repCNeverAtk{} billion instead of \repCFreeAtk. A three-year delay before replacement lies in between (\repCDelayEffthirtythree\% in 2033, \repCDelayEffthirtyfive\% in 2035). Over the \mcN{} parameter draws of \cref{sec:uncertainty}, the effect without replacement has a median of \mcNeverMed\% and a 90\% interval of \mcNeverLo--\mcNeverHi\%, against \mcEffMed\% and \mcEffLo--\mcEffHi\% with free replacement.
+
+The effect roughly doubles but does not run away, for a reason that the free-replacement case hides: the lost capacity leaves the remaining miners with a higher hashprice (\cref{prop:convert} and the remark after it). In scenario C without replacement the hashprice reaches the AI parity level of \cref{cor:parity} in \repCNeverParYear{} and peaks at \repCNeverRatio\% of it; from then on a megawatt earns at least as much in mining as under an AI lease, and migration stops by itself. Letting conversions stop as soon as parity is reached changes the 2035 effect by only \stopDiff{} points, because parity comes late. Site scarcity is therefore self-limiting: the scarcer the sites, the more each one is worth to mining. The same mechanism is stronger in scenario D, where the hashprice reaches \repDNeverRatio\% of parity.
+
+\begin{table}[ht]\centering\small
+\caption{Effect of AI when converted sites cannot be replaced}\label{tab:replace}
+\begin{threeparttable}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llcccc}
+\toprule
+ & Replacement of & \multicolumn{2}{c}{AI effect (\%)} & Attack cost & Max.\ hashprice / \\
+\cmidrule(lr){3-4}
+Scenario & converted sites & 2033 & 2035 & 2033 (USD bn) & parity (\%) \\
+\midrule
+\tabinput{tables/replacement.tex}
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item AI effect relative to the counterfactual without AI (B0 for B and C, D0 for D), which has no conversions and is therefore unaffected by $\lambda$. Last column: highest ratio, over 2026--2035, of the simulated hashprice to the parity hashprice of \cref{eq:parity}; above 100\%, mining outbids an AI lease on the marginal site.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Uncertainty}\label{sec:uncertainty}
+
+\subsection{Monte Carlo}
+
+We draw \mcN{} parameter vectors from independent uniform distributions: $\theta\in[0.85,0.95]$, $\kappa\in[\kappaLo,\kappaHi]$, $\rho\in[0.25,0.75]$, efficiency gains in $[3\%,9\%]$, hardware price declines in $[2\%,8\%]$, $p_{2026}\in[35,55]$, the AI premium $\pi_t$ scaled by $[0,2]$ and conversions by $[0.5,1.5]$; the faster growth of power prices in scenario C is kept. Scenario C and its counterfactual B0 are solved with the same draw. The AI effect on 2033 hashrate has a median of $-\mcEffMed\%$ and a 90\% interval from $-\mcEffHi\%$ to $-\mcEffLo\%$; it exceeds 10\% in \mcPten\% of draws and 25\% in \mcPtwentyfive\%. For 2035 the median is $-\mcEffFiveMed\%$ (90\% interval $-\mcEffFiveHi\%$ to $-\mcEffFiveLo\%$). Prices, fees and the replacement regime are held at their scenario values, so these bands describe parameter uncertainty only: they are conditional on scenario C and on the structure of the model, not probabilities that the actual effect lies in that range. \Cref{sec:matrix} varies the scenario dimensions themselves.
+
+\subsection{One-at-a-time sensitivity}
+
+\Cref{fig:tornado} varies one parameter at a time around scenario C. The BTC price dominates ($\torPriceLo\%$ to $+\torPriceHi\%$ on 2035 hashrate for $\pm30\%$ on the 2035 price), followed by hardware efficiency, the power price and fees. The AI premium is the main AI-related driver; varying the converted volume by $\pm50\%$ moves 2035 hashrate by at most \torConvMax\%, as \cref{prop:transient} implies when sites can be replaced, and the range of the price effect is about \torRatio{} times wider. The relocation share acts exactly like the converted volume, since only $(1-\rho)\,\mathrm{Conv}_t$ enters \cref{eq:adjust}. The adjustment speed acts non-monotonically: both a slower and a faster adjustment raise 2035 hashrate relative to the central case because they shift the timing of the post-2032 recovery.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{figures/fig_tornado.pdf}
+\caption{Sensitivity of scenario C hashrate in 2035 to one parameter at a time. Blue rows are AI-related parameters.}\label{fig:tornado}
+\end{figure}
+
+\subsection{Stress tests}
+
+\Cref{tab:stress} reports variants of scenario C. Halving the price at the 2028 halving (S1) produces an outcome close to scenario D: the coincidence of a price crash with a halving is the configuration to watch, and AI does not cause it. A fee market of 0.25 BTC per block from 2030 (S2) raises 2033 hashrate by \StwoGain\% and brings fees to \StwoFee\% of revenue in 2033, offsetting about \StwoOffset\% of the AI effect. An AI correction in which 90~EH/s of sites return to mining over 2029--2031 and the AI premium disappears (S3) brings hashrate back to its no-AI level by \SthreeCatch.
+
+\begin{table}[ht]\centering\small
+\caption{Stress tests: variants of scenario C, values in 2033}\label{tab:stress}
+\begin{tabularx}{\linewidth}{L*{3}{>{\centering\arraybackslash}p{2.2cm}}}
+\toprule
+Test & Hashrate (EH/s) & Revenue (USD bn) & Capital cost of attack (USD bn) \\
+\midrule
+\tabinput{tables/stress.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Scenario matrix}\label{sec:matrix}
+
+The Monte Carlo analysis holds the scenario dimensions fixed. To vary them, we solve the model for every combination of five factors: four BTC price paths (the bear path of scenario D, a flat 60{,}000 USD, $+10\%$ and $+15\%$ a year), three fee paths (0.005 BTC per block from 2027, the moderate path of B and C, 0.25 BTC from 2030), three power-price paths ($g=1.5\%$ without premium; 2.5\% with the premium of scenario C; 3.5\% with twice that premium), three conversion paths (the reversible path of S3, the partial path of B and the massive path of C) and two replacement regimes ($\lambda=0$ and $\lambda=1$), or $4\times3\times3\times3\times2=\gridN$ combinations.
+
+\Cref{tab:anova} decomposes the variance of log hashrate in 2033 into the main effects of the five factors, which are orthogonal in this balanced design. The price path explains \anovaHprice\%, power prices \anovaHenergy\%, conversions \anovaHconversions\%, fees \anovaHfees\% and replacement \anovaHreplacement\%; interactions account for the remaining \anovaHinteractions\%. Since the capital cost of an attack in a given year is proportional to hashrate, its decomposition is the same.
+
+\Cref{fig:riskmatrix} shows that cost in 2033 for twelve price-and-fee combinations and four AI configurations. No accepted threshold exists for it. USD 5 billion is about a fifth of the CCAF benchmark of October 2026 and about one year of miner revenue in 2033 in scenarios B and C (USD \revCthirtythree{} billion): below it, the hardware needed to outpace honest miners would cost less than the security budget pays them in a year. The cost falls below that level in \stressTotal{} of the \gridN{} combinations: \stressNbear{} with the bear price path, \stressNstagnant{} with a flat price, none with a rising one. Without AI it never does: the lowest value in the first column is above the threshold. The price path thus decides whether the network enters the danger zone, and AI, power prices and the absence of replacement decide whether it crosses the line. These counts describe a grid with equal weights, not probabilities. \Cref{tab:attackthresholds} repeats the count for 3 and 10 billion. The pattern holds at 3 billion. It does not hold at 10 billion: half of the price-and-fee combinations fall below that level without AI, and rising price paths do so in \thrTenRising{} combinations. The conclusion that AI decides whether the line is crossed therefore applies to low thresholds only.
+
+\begin{table}[ht]\centering\small
+\caption{Combinations below alternative thresholds for the capital cost of a majority attack in 2033}\label{tab:attackthresholds}
+\begin{tabular}{ccccc}
+\toprule
+Threshold & Combinations & with a flat or & with a & Price-and-fee cells \\
+(USD bn) & below (of \gridN) & falling price & rising price & below without AI \\
+\midrule
+\tabinput{tables/thresholds_attack.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\caption{Scenario matrix: what drives hashrate in 2033}\label{tab:anova}
+\begin{threeparttable}
+\begin{tabularx}{\linewidth}{L>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{4.1cm}}
+\toprule
+Factor (levels) & Share of the variance of $\ln H_{2033}$ (\%) & Combinations with attack cost below USD 5 bn, by level (\%) \\
+\midrule
+\tabinput{tables/anova.tex}
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}\footnotesize
+\item Full factorial design, \gridN{} combinations, central parameters. Shares of the total sum of squares explained by each factor's main effect. Last column: range, across the levels of the factor, of the share of combinations in which the capital cost of a majority attack in 2033 is below USD 5 billion.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{figures/fig_riskmatrix.pdf}
+\caption{Capital cost of a majority attack in 2033 (USD bn) by price path, fee path and AI configuration. Framed cells are below USD 5 billion. ``No AI'': no conversions and power prices growing at 1.5\% a year. The other columns combine the conversion path, the power-price path and the replacement regime shown in their heading.}\label{fig:riskmatrix}
+\end{figure}
+
+\subsection{External cross-check}
+
+\citet{lim2026} projects hashrate in December 2032 at about 730, 457 and 345~EH/s in his optimistic, stagnation and joint-weakness scenarios. Relative to the Coin Metrics mean of \Hlast~EH/s in April 2026, when his simulation starts, these levels imply changes of $-24\%$, $-52\%$ and $-64\%$. Our scenarios A, B, C and D give $-\dropAthirtytwo\%$, $-\dropBthirtytwo\%$, $-\dropCthirtytwo\%$ and $-\dropDthirtytwo\%$ between 2026 and 2032. The two models differ in structure and Lim's starting hashrate is taken from 2024 (\cref{app:audit}), so the comparison is indicative, but the orders of magnitude agree.
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{A client of last resort.} The results support the guiding hypothesis in a precise sense. On sites that AI tenants want, Bitcoin is already the least profitable client, and \cref{prop:convert} implies that a higher BTC price does not change this in steady state. But Bitcoin's demand for power is unusually footloose: free entry moves hashrate to energy that nobody else can use, which is why the long-run effect of AI in the migration scenarios is a 10 to 20\% reduction rather than a collapse, provided that such energy exists. When it does not, the effect in the massive-migration case is close to a third, and the scarcity itself brings mining back to parity with AI on the marginal site (\cref{sec:replace}). The price of this resilience is geographic: a hashrate base that is less transparent and more exposed to state pressure.
+
+\paragraph{Counterarguments.} Several counterarguments are strong. ASICs and GPUs are not interchangeable, but what migrates is the site, not the machine. Only a fraction of sites meets AI requirements, which we capture with the 260~EH/s cap. Free entry is the strongest: Russia added 8~EH/s and Pakistan more than tripled its hashrate in the fourth quarter of 2026 \citep{hri2026q4}. Others are weaker. The flexibility of mining is overstated \citep{majumder2026,gill2026}. An AI correction is possible but not visible: the Silicon Data H100 rental index rose from 2.00 to 2.88 USD per GPU-hour between December 2025 and October 2026 \citep{silicondata2026}. Political resistance to data centers is a brake that we do not model: New York paused permits for data centers above 50~MW for one year in July 2026, and fifteen states were considering restrictions \citep{nikolich2026}.
+
+\paragraph{The price feedback.} The main limitation is the exogenous price. If a lower and more concentrated hashrate weakened confidence, the price, and therefore the security budget, could fall, and AI would then affect the budget indirectly. Our scenario D can be read as the outcome of such a loop, but the model does not generate it.
+
+\paragraph{What to monitor.} Three indicators signal a drift towards scenario D: a BTC price below the cash cost of listed miners for more than two quarters, a fee share below 2\% after the 2028 halving, and a U.S. share of hashrate below 25\%. On the AI side, signed rents below about \leaseBE{} USD/kW IT/month or a sustained fall in GPU rental prices would signal the end of the AI advantage.
+
+\paragraph{Limitations.} The model has a single representative marginal miner and no country-level supply curves; replacement capacity is summarized by one parameter, $\lambda$, rather than built from interconnection queues; the geographic rule is mechanical; pool behaviour and strategic attacks are not modelled; contract values are company announcements; and the error-correction estimate rests on a linear trend for costs. The absolute hashrate levels are therefore less robust than the differences between scenarios and their counterfactuals.
+
+\section{Conclusion}\label{sec:conclusion}
+
+AI competition for power sites is real, fast and, for converted sites, largely irreversible. It does not reduce the security budget in dollars; it reduces the hashrate that budget buys, by roughly 10 to 20\% relative to a world without AI in the migration scenarios when converted sites can be replaced, and by \repBNeverEffthirtythree{} to \repDNeverEffthirtythree\% in 2033 when they cannot; which of these two regimes prevails is the main open empirical question the paper leaves, and moves mining away from the most transparent jurisdictions. A systemic threat arises only when migration coincides with a flat or falling price after the 2028 halving: the price path decides whether the network enters the danger zone, and, for low thresholds of the attack-cost benchmark, AI and the scarcity of sites decide whether it crosses the line. The most underestimated risk is not a purchased majority but the concentration of hashrate and of block-template production under a few actors and jurisdictions. Whether fees can fund security after 2032 remains the decisive open question.
+
+\section*{Data and code availability}
+The code, the generated tables and the observed data compiled for this paper are available at \url{https://github.com/cyphertux/powered-land-proof-of-work}; \texttt{make all} reruns the whole pipeline. Section~\ref{sec:empirics} uses the Coin Metrics community data \citep{coinmetrics}, which the replication code downloads from the provider rather than redistributing. The model, scenarios, Monte Carlo simulation and figures are produced by six Python scripts (\texttt{empirics.py}, \texttt{robustness.py}, \texttt{model.py}, \texttt{simulate.py}, \texttt{extensions.py}, \texttt{figures.py}); every number quoted from the model or the estimates is written by these scripts into the tables and macros included in this document. A seventh script, \texttt{verify\_paper.py}, recomputes the equations, the propositions and the remaining figures of the text independently and checks them against the document. Observed facts are cited to their primary or reporting source.
+
+\section*{Acknowledgments and use of generative AI}
+The author used Claude (Anthropic), a generative AI assistant, for literature retrieval, data processing, coding and drafting. Every reference was checked against Crossref, the publisher's page or the primary source, and every number quoted from the model is generated by the replication code. The author takes full responsibility for the content of the paper; errors are the author's own.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Audit of the initial corpus}\label{app:audit}
+
+\Cref{tab:audit} reports our assessment of twelve studies that formed the starting corpus. Eleven were read in full; for \citet{zhang2026} only the metadata could be verified.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Assessment of the initial corpus}\label{tab:audit}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.9cm}L}
+\toprule
+Study & Status & Assessment \\
+\midrule
+\citet{nikolich2026} & Working paper & Sound mapping of 571 projects; measures sites, not hashrate. 50 of 65 AI sites on mining infrastructure are built (77\%) against 16\% of greenfield projects. \\
+\citet{zhang2026} & Peer-reviewed magazine & Metadata verified; content not read. \\
+\citet{wu2026} & Institutional note & Figures confirmed; the 10--16\% equivalence is counterfactual. \\
+\citet{krause2026} & Working paper & \textbf{Unreliable.} Reports a negative Johansen trace statistic ($-2.60$), which is impossible by construction; hashrate is reported in EH/s with values a thousand times too small; the claimed causal reversal is never tested on sub-samples; overlapping sub-periods. \\
+\citet{majumder2026} & Preprint & Result confirmed. \\
+\citet{voica2026} & Peer-reviewed perspective & Secondary figures; some internal inconsistencies. \\
+\citet{li2026} & Working paper & Theoretical model, not calibrated; treats AI training as flexible, which \citet{voica2026} contradict. \\
+\citet{ccaf2026} & Institutional report & All figures confirmed; discusses AI qualitatively. \\
+\citet{lim2026} & Working paper & \textbf{Use with care.} Starting hashrate and efficiency (625.5~EH/s, 32.1~J/TH) are taken from April--June 2024 while the simulation starts in April 2026; the text and a table give different starting values (656 and 625.5~EH/s); the attack cost is a daily electricity bill, not a capital cost. \\
+\citet{schar2026} & NBER working paper & Sound; effects are statistically significant but small today. \\
+\citet{gill2026} & Peer-reviewed article & Sound; contradicts the flexible-load view. \\
+\citet{pass2026} & Preprint, theory & Sound; attack cost stays tied to the block reward. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Announced AI and HPC contracts}\label{app:contracts}
+
+\Cref{tab:contracts} details the contract values that \cref{sec:facts} sums to more than USD 150 billion. The companies define them differently (total contract value, backlog, value over the base term), so the sum is an order of magnitude, not expected revenue.
+
+\begin{table}[H]\centering\footnotesize
+\caption{AI and HPC contracts announced by ten listed miners, end of Q3 2026}\label{tab:contracts}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.4cm}L}
+\toprule
+Company & Announced value (USD bn) & Definition & Term & Status \\
+\midrule
+Core Scientific & more than 24 & Contract value (CoreWeave) & n.d. & Operational; 485 MW billed \\
+IREN & 20.3 & Backlog (AI cloud) & n.d. & Partly operational \\
+TeraWulf & about 19 & One site & 20 years (Anthropic lease) & Partly operational \\
+Cipher & about 16.6, of which 9.1 at Barber Lake & Sum of leases & 20 years (Barber Lake) & First rent in Q3 2026 \\
+Riot & about 38 & Contract value & 15 years (Corsicana) & 25 MW live \\
+Hut 8 & about 26.6 & Value over the base term & n.d. & Under construction \\
+Galaxy & not disclosed & -- & n.d. & 133 MW IT live \\
+CleanSpark & 6.6 & Contract value & 20 years (Sandersville) & Contracted \\
+Bitdeer & 4.7 (Tydal) and 2.9 (AI cloud) & Lease value; cloud backlog & 16 years (Tydal) & Contracted / under construction \\
+MARA & -- & No AI lease signed & -- & Pipeline announced \\
+\midrule
+Sum of disclosed values & about 158.7 & & & \\
+\bottomrule
+\end{tabularx}
+\par\smallskip{\footnotesize Sources: as in \cref{tab:miners}. n.d.: not disclosed in the sources used.}
+\end{table}
+
+\section{Econometric diagnostics}\label{app:diag}
+
+\Cref{tab:lags} reports the ARDL error-correction model for every combination of one to four lags of $\ln H$ and $\ln R$. Orders with a single lag of $\ln H$ leave strongly autocorrelated residuals (Ljung--Box $p<0.001$) and are not used. The 5\% bounds for the $F$-test are \loFive{} (lower) and \upFive{} (upper); a statistic between them is inconclusive.
+
+\begin{table}[H]\centering\small
+\caption{ARDL error-correction model by lag order, 2014--2026}\label{tab:lags}
+\begin{tabular}{ccccc}
+\toprule
+Order $(p,q)$ & Bounds $F$ & Annual speed & Long-run elasticity & Ljung--Box $p$ (12 lags) \\
+\midrule
+\tabinput{tables/diag_lags.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Annual results for scenario C and its counterfactual}\label{app:annual}
+
+\begin{table}[H]\centering\scriptsize
+\caption{Scenario C, annual values; B0 hashrate for comparison}\label{tab:annual}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccccccccc}
+\toprule
+Year & Price & Subsidy & Fees & Revenue & Power & Cost & Conv. & $H$ & $H$ (B0) & Hashprice & Parity & Attack \\
+ & (USD) & (BTC) & (BTC) & (USD bn) & (USD/MWh) & (USD/TH/yr) & (EH/s) & (EH/s) & (EH/s) & \multicolumn{2}{c}{(USD/PH/day)} & (USD bn) \\
+\midrule
+\tabinput{tables/annual_C_B0.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\end{document}

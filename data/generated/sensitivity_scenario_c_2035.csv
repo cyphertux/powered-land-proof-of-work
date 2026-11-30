@@ -1,0 +1,10 @@
+parameter_low_high,hashrate_2035_low_eh_s,hashrate_2035_high_eh_s,central_value_eh_s
+BTC price in 2035 (−30% / +30%),400.5,673.2,539.2
+ASIC efficiency gain per year (3% / 9%),458.5,629.6,539.2
+Power price 2026 (55 / 35 USD/MWh),479.3,616.1,539.2
+Fees per block (×0 / ×4),507.4,634.9,539.2
+AI power premium (×2 / 0),490.4,599.0,539.2
+Cost share θ (0.85 / 0.95),509.0,569.4,539.2
+Adjustment speed κ (0.17 / 0.54),588.9,549.7,539.2
+Relocation share ρ (0.25 / 0.75),530.4,548.1,539.2
+Converted volume (×1.5 / ×0.5),530.4,548.1,539.2

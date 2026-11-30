@@ -1,0 +1,26 @@
+indicator,value,unit,date,source_url
+Hashrate (7-day mean),1033,EH/s,2026-11-23,https://beta.hashrateindex.com/blog/hashrate-index-roundup-november-23-2026/
+Year-on-year change in hashrate,-8,%,2026-11-24,https://www.kucoin.com/news/flash/bitcoin-hash-rate-drops-8-year-over-year-first-decline-since-2021-china-mining-ban
+Hashprice,29.36,USD/PH/day,2026-11-23,https://beta.hashrateindex.com/blog/hashrate-index-roundup-november-23-2026/
+BTC price (Luxor reference),61606,USD,2026-11-23,https://www.kucoin.com/blog/older-bitcoin-mining-rigs-hit-shutdown-prices-as-mining-profitability-deteriorates-in-november-2026
+Average fees per block,0.0201,BTC,2026-11-23,https://www.kucoin.com/blog/older-bitcoin-mining-rigs-hit-shutdown-prices-as-mining-profitability-deteriorates-in-november-2026
+Difficulty adjustment,7.61,%,2026-11-27,https://www.tokenpost.com/news/investing/63526
+Fee share of miner revenue (90 days),0.67,%,2026-10-04,https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf
+Miner revenue 2025,17.04,USD bn,2025,https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf
+Miner revenue 2026 (annualized),12.0,USD bn,2026-10-04,https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf
+Cost of acquiring 51% of hashrate (benchmark),24.58,USD bn,2026-10-04,https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf
+Attack cost / market cap (ACR),1.41,%,2026-10-04,https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf
+Annualized revenue / market cap (SSMC),0.69,%,2026-10-04,https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf
+Fee volatility / price volatility,11.7,x,2026-10-04,https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf
+Share of the top 3 pools,60.8,%,2026-10-04,https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf
+Share of the top 6 pools,83,%,2026-10-04,https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf
+Average cash cost of listed miners,75500,USD per BTC,2026-Q2,https://www.theblock.co/news/markets/2026-09-15-bitcoin-price-recovery-unlikely-lure-ai-focused-miners-back-coinshares-says-414844
+Hashrate leaving listed miners (at least),35,EH/s,2026-09-15,https://www.theblock.co/news/markets/2026-09-15-bitcoin-price-recovery-unlikely-lure-ai-focused-miners-back-coinshares-says-414844
+U.S. share of hashrate,35.6,%,2026-Q4,https://hashrateindex.com/blog/global-hashrate-heatmap-update-q4-2026-c/
+Russia's share of hashrate,18.1,%,2026-Q4,https://hashrateindex.com/blog/global-hashrate-heatmap-update-q4-2026-c/
+China's share of hashrate (derived from the top-3 total),11.7,%,2026-Q4,https://cryptoslate.com/3-countries-control-66-of-bitcoin-mining-but-1-rival-is-gaining/
+U.S. share of hashrate,37.8,%,2025-Q4,https://hashrateindex.com/blog/global-hashrate-heatmap-update-q4-2025/
+Russia's share of hashrate,15.5,%,2025-Q4,https://hashrateindex.com/blog/global-hashrate-heatmap-update-q4-2025/
+China's share of hashrate,14.1,%,2025-Q4,https://hashrateindex.com/blog/global-hashrate-heatmap-update-q4-2025/
+H100 rental index (Silicon Data),2.88,USD per GPU-hour,2026-10-24,https://fourweekmba.com/ai-nvidia-h100-rent-hits-2-88-an-hour-up-44-since-december/
+ERCOT large-load interconnection requests,438,GW,2026-06,https://www.ercot.com/files/docs/2026/06/18/Trending-Topics-ERCOT-s-New-Batch-Connection-Process-for-Large-Electricity-Users-v2.pdf

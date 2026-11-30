@@ -1,0 +1,22 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Cyphertux
+
+Unless stated otherwise, the following content of this repository is licensed under CC BY 4.0:
+the paper (paper/), the French report (report-fr/), the figures and tables, the Excel workbook
+(workbook/), the generated results (results/, data/generated/) and the data compiled for this
+study (data/observed/).
+
+You are free to share and adapt this material for any purpose, including commercially,
+provided you give appropriate credit, link to the licence and indicate if changes were made.
+
+Suggested credit: Cyphertux (2026), "Powered Land and Proof-of-Work: AI Compute Demand,
+Miner Migration, and Bitcoin's Security Budget, 2027-2035",
+https://github.com/cyphertux/powered-land-proof-of-work
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The code in src/ and the Makefile are licensed under the MIT License (see LICENSE).
+Third-party data, in particular the Coin Metrics Community Network Data downloaded into
+data/raw/, remain under their own licences and are not covered by this notice. Facts cited in
+data/observed/ belong to their sources, linked on each row.
