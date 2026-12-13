@@ -15,3 +15,6 @@ reports_quick/
 
 __pycache__/
 .pytest_cache/
+
+# Version web du rapport (python -m lotoforensics web)
+reports/web/

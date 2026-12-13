@@ -1,6 +1,6 @@
 # Peut-on identifier le générateur du Loto FDJ à partir des résultats publiés ?
 
-*Investigation statistique des tirages 1976-2026 · rapport généré par lotoforensics 1.0.0 · exécution du 2026-12-13 01:09:01 · graine 20261212 · 12 min de calcul*
+*Analyse statistique indépendante des tirages 1976-2026, sans lien avec la FDJ ni l'ANJ · rapport généré par lotoforensics 1.0.0 · exécution du 2026-12-13 01:09:01 · graine 20261212 · 12 min de calcul*
 
 > **Résumé**
 >

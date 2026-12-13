@@ -6,8 +6,11 @@ l'implémentation, du générateur des tirages : TRNG, PRNG classique, CSPRNG ou
 
 Ce dossier est indépendant du reste du dépôt.
 
-- **Rapport complet** : [`reports/rapport.md`](reports/rapport.md). Une version HTML autonome, figures incluses,
-  se trouve dans `reports/rapport.html`.
+- **Rapport complet** : [`reports/rapport.md`](reports/rapport.md), lisible directement sur GitHub.
+  - `reports/rapport.html` est une version HTML autonome, figures incluses. Il faut la télécharger puis l'ouvrir
+    dans un navigateur : GitHub n'en affiche que le code source.
+  - `python -m lotoforensics web` produit une version à héberger : `reports/web/index.html` et les figures en
+    fichiers séparés.
 - **Historique sourcé** des machines, règles, contrôles et prestataires : [`docs/historique.md`](docs/historique.md).
 
 ## Réponse courte
@@ -114,6 +117,7 @@ make run
 | `make quick` | Vérification de bout en bout avec peu de simulations, résultats dans `reports_quick/` |
 | `make data` (`python -m lotoforensics ingest`) | Base consolidée et contrôles qualité seulement |
 | `make report` (`python -m lotoforensics report`) | Régénère figures et rapport depuis `reports/results/` |
+| `python -m lotoforensics web` | Version web du rapport dans `reports/web/` (index.html et figures séparées) |
 | `make suivi` (`python -m lotoforensics suivi`) | Rejoue les analyses de suivi des points d'attention |
 | `make test` | Tests unitaires |
 

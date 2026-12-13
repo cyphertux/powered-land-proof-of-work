@@ -3,6 +3,7 @@
   python -m lotoforensics run [--quick] [--jobs 4] [--seed 20261212] [...]
   python -m lotoforensics suivi [--quick]  # rejoue seulement le suivi des points d'attention
   python -m lotoforensics report          # régénère figures et rapport depuis reports/results/
+  python -m lotoforensics web             # version web du rapport (reports/web/, figures séparées)
   python -m lotoforensics ingest          # base consolidée et contrôles qualité seulement
 """
 from __future__ import annotations
@@ -31,6 +32,8 @@ def main(argv=None) -> int:
     f.add_argument("--seed", type=int, default=None)
     sub.add_parser("report", help="figures et rapport à partir des résultats enregistrés")
     sub.add_parser("ingest", help="import, normalisation, contrôles et base SQLite")
+    w = sub.add_parser("web", help="version web du rapport : index.html et figures séparées")
+    w.add_argument("--out", default=None, help="dossier de sortie (défaut : reports/web)")
     a = ap.parse_args(argv)
 
     if a.cmd == "ingest":
@@ -44,6 +47,10 @@ def main(argv=None) -> int:
         from .pipeline import RunConfig, run_followups
         kw = {} if a.seed is None else {"seed": a.seed}
         run_followups(RunConfig.quick_mode(**kw) if a.quick else RunConfig(**kw))
+        return 0
+    if a.cmd == "web":
+        from .report import write_web
+        write_web(a.out)
         return 0
     if a.cmd == "run":
         from .pipeline import RunConfig, run

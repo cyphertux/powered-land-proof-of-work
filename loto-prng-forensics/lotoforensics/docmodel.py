@@ -14,7 +14,8 @@ from pathlib import Path
 import pandas as pd
 
 CSS = """
-:root { --ink:#191919; --ink2:#666666; --rule:#e7e7e7; --accent:#257de0; --bg:#ffffff; --box:#f6f9fd; }
+:root { color-scheme: light; --ink:#191919; --ink2:#666666; --rule:#e7e7e7; --accent:#257de0; --bg:#ffffff;
+        --box:#f6f9fd; }
 * { box-sizing: border-box; }
 body { margin:0; background:#f9f9f9; color:var(--ink); font: 16px/1.55 -apple-system, "Segoe UI", Roboto,
        "Helvetica Neue", Arial, sans-serif; }
@@ -144,7 +145,9 @@ def to_markdown(blocks: list, fig_prefix: str = "figures/") -> str:
     return "\n\n".join(out) + "\n"
 
 
-def to_html(blocks: list, title: str, figures_dir: Path) -> str:
+def to_html(blocks: list, title: str, figures_dir: Path, embed_figures: bool = True,
+            fig_prefix: str = "figures/", head_extra: str = "") -> str:
+    """HTML autonome (figures en data: URI) ou page web dont les figures sont des fichiers voisins."""
     body = []
     heads = [(b[1], _slug(b[1])) for b in blocks if b[0] == "h2"]
     for b in blocks:
@@ -166,8 +169,11 @@ def to_html(blocks: list, title: str, figures_dir: Path) -> str:
         elif kind == "fig":
             p = figures_dir / b[1]
             if p.exists():
-                data = base64.b64encode(p.read_bytes()).decode()
-                body.append(f'<figure><img alt="{html.escape(b[2])}" src="data:image/png;base64,{data}">'
+                if embed_figures:
+                    src = "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
+                else:
+                    src = html.escape(fig_prefix + b[1])
+                body.append(f'<figure><img alt="{html.escape(b[2])}" src="{src}" loading="lazy">'
                             f"<figcaption>{_inline_html(b[2])}</figcaption></figure>")
         elif kind == "box":
             body.append(f'<div class="box"><h4>{_inline_html(b[1])}</h4><ul>'
@@ -179,5 +185,5 @@ def to_html(blocks: list, title: str, figures_dir: Path) -> str:
                                                           for t, s in heads) + "</ol></nav>")
     return (f'<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
-            f"<title>{html.escape(title)}</title><style>{CSS}</style></head>"
+            f"<title>{html.escape(title)}</title>{head_extra}<style>{CSS}</style></head>"
             f"<body><main>\n" + "\n".join(body) + "\n</main></body></html>\n")

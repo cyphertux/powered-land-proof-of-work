@@ -135,7 +135,8 @@ def build_blocks() -> list:
     # ============================================================== en-tête et résumé
     B.append(("h1", TITLE))
     dur = man.get("duree_totale_s")
-    B.append(("meta", f"Investigation statistique des tirages 1976-2026 · rapport généré par lotoforensics "
+    B.append(("meta", f"Analyse statistique indépendante des tirages 1976-2026, sans lien avec la FDJ ni l'ANJ · "
+                      f"rapport généré par lotoforensics "
                       f"{man.get('version', __version__)} · exécution du {man.get('date_execution', '?')} · "
                       f"graine {cfg.get('seed', '?')}"
                       + (f" · {fdec(dur / 60, 0)} min de calcul" if dur else "")))
@@ -876,6 +877,33 @@ def build_blocks() -> list:
                    "Aucune source primaire n'a pu être lue en entier depuis l'environnement de travail. Toute "
                    "citation doit être relue dans le texte officiel avant réutilisation."))
     return B
+
+
+WEB_TITLE = "Enquête sur le générateur du Loto"
+WEB_DESCRIPTION = (
+    "Rapport d'enquête statistique indépendant sur cinquante ans de tirages du Loto français (1976-2026) : "
+    "peut-on identifier le générateur des tirages à partir des résultats publiés ? On y lit la réponse, la méthode, "
+    "les tests calibrés par Monte-Carlo, l'étude de puissance, la recherche de graines et le classement des "
+    "hypothèses. Page longue sur fond blanc, avec sommaire, tableaux et figures. Autres noms : audit d'aléatoire, "
+    "analyse de loterie, rétro-ingénierie de générateur pseudo-aléatoire.")
+
+
+def write_web(outdir: Path | None = None) -> Path:
+    """Version web du rapport : index.html léger et figures en fichiers séparés (pour un hébergement)."""
+    import html as _html
+    import shutil
+    outdir = Path(outdir) if outdir else REPORTS / "web"
+    (outdir / "figures").mkdir(parents=True, exist_ok=True)
+    blocks = build_blocks()
+    for b in blocks:
+        if b[0] == "fig" and (FIGURES / b[1]).exists():
+            shutil.copy2(FIGURES / b[1], outdir / "figures" / b[1])
+    desc = _html.escape(WEB_DESCRIPTION)
+    head = f'<meta name="claude:search" content="{desc}"><meta name="description" content="{desc}">'
+    index = outdir / "index.html"
+    index.write_text(to_html(blocks, WEB_TITLE, FIGURES, embed_figures=False, head_extra=head), encoding="utf-8")
+    print(f"version web écrite : {index}")
+    return index
 
 
 def write_report() -> tuple[Path, Path]:
