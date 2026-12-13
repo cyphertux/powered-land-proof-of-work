@@ -12,6 +12,10 @@ Ce dossier est indépendant du reste du dépôt.
   - `python -m lotoforensics web` produit une version à héberger : `reports/web/index.html` et les figures en
     fichiers séparés.
 - **Historique sourcé** des machines, règles, contrôles et prestataires : [`docs/historique.md`](docs/historique.md).
+- **Phase 2, stratégies et grilles** : [`reports/strategie/strategie.md`](reports/strategie/strategie.md). Cinq
+  stratégies de sélection testées hors échantillon, protocole prospectif et grilles pré-enregistrées pour les
+  tirages du 14 au 23/12/2026 ([`grilles_preenregistrees.json`](reports/strategie/grilles_preenregistrees.json),
+  empreinte dans `grilles_preenregistrees.sha256`).
 
 ## Réponse courte
 
@@ -49,6 +53,20 @@ Ce dossier est indépendant du reste du dépôt.
   - les procès-verbaux des tirages 2017-2019.
 
 Chaque résultat du rapport précise sa méthode, son niveau de preuve et ses limites.
+
+## Phase 2 : peut-on choisir de meilleures grilles ?
+
+- **Prédire les numéros : non.** 23 caractéristiques du passé et quatre stratégies (fréquences récentes, retards,
+  associations, diversification) ont été testées dans un backtest chronologique sur 1 529 tirages (2017-2026),
+  avec des réglages choisis sur 2012-2017 : aucune ne fait mieux qu'une grille uniforme (p de Holm = 1).
+- **Le signal 2017-2019 n'est pas exploitable.** Suivi en temps réel, il aurait été détecté trop tard et la
+  sentinelle serait restée allumée longtemps après sa disparition.
+- **Une structure exploitable existe chez les joueurs.** Les numéros de 32 à 48 sont nettement moins joués. Les
+  nombres de gagnants publiés permettent d'estimer cette popularité, qui prédit hors échantillon les gagnants des
+  tirages suivants (corrélation 0,89). Une grille peu jouée ne gagne pas plus souvent, mais ses gains sont plus
+  élevés : +19 % en moyenne sur les rangs à rapport variable dans le backtest.
+- **Protocole.** Métrique principale fixée à l'avance, correction de Holm, horizon de 312 tirages, règles
+  d'abandon ; grilles publiées avec leur empreinte SHA-256 avant chaque bloc de 5 tirages.
 
 Les niveaux de preuve :
 
@@ -118,6 +136,7 @@ make run
 | `make data` (`python -m lotoforensics ingest`) | Base consolidée et contrôles qualité seulement |
 | `make report` (`python -m lotoforensics report`) | Régénère figures et rapport depuis `reports/results/` |
 | `python -m lotoforensics web` | Version web du rapport dans `reports/web/` (index.html et figures séparées) |
+| `make strategie` (`python -m lotoforensics strategie --web`) | Phase 2 : analyses, backtest, figures, rapport et grilles du prochain bloc, environ 1 min |
 | `make suivi` (`python -m lotoforensics suivi`) | Rejoue les analyses de suivi des points d'attention |
 | `make test` | Tests unitaires |
 
@@ -127,7 +146,8 @@ processus.
 
 Les tests unitaires vérifient les générateurs de référence par rapport à leurs valeurs publiées et aux
 implémentations réelles (JDK `java.util.Random`, `rand()` de la glibc). Ils couvrent aussi les conversions
-entre suites binaires et tirages.
+entre suites binaires et tirages, et, pour la phase 2, l'absence de fuite d'information : modifier les tirages
+futurs ne change aucune grille passée.
 
 ## Structure
 
@@ -145,6 +165,9 @@ entre suites binaires et tirages.
 | `seedsearch.py` | Recherche de graines : conventions naïves et fenêtre horaire autour du tirage |
 | `followup.py` | Analyses de suivi des signaux (permutations, balayage, correction globale) |
 | `figures.py`, `report.py`, `docmodel.py` | Figures et rapport Markdown/HTML, générés uniquement depuis `reports/results/` |
+| `strategies.py` | Phase 2 : caractéristiques sans fuite, tests hors échantillon, stratégies A à E, backtest par blocs |
+| `popularity.py` | Phase 2 : popularité des numéros mesurée par les nombres de gagnants, modèle et validation |
+| `phase2.py`, `phase2_figures.py`, `phase2_report.py` | Phase 2 : orchestration, pré-enregistrement des grilles, figures et rapport |
 | `pipeline.py`, `__main__.py` | Orchestration et interface en ligne de commande |
 
 ## Limites principales

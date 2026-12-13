@@ -74,7 +74,7 @@ def _nbsp(text: str) -> str:
     return text
 
 
-def _finish(fig, name: str, title: str, subtitle: str = "", note: str = SOURCE):
+def _finish(fig, name: str, title: str, subtitle: str = "", note: str = SOURCE, outdir=None):
     _comma_axes(fig)
     title, subtitle = _nbsp(title), _nbsp(subtitle)
     W, H = fig.get_size_inches()
@@ -94,8 +94,9 @@ def _finish(fig, name: str, title: str, subtitle: str = "", note: str = SOURCE):
     renderer = fig.canvas.get_renderer()
     bottom_in = min(ax.get_tightbbox(renderer).y0 for ax in fig.axes) / fig.dpi
     fig.text(0.01, min(0.03, bottom_in - 0.12) / H, note, ha="left", va="top", fontsize=8, color=INK2)
-    FIGURES.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURES / name, dpi=150, bbox_inches="tight")
+    outdir = FIGURES if outdir is None else outdir
+    outdir.mkdir(parents=True, exist_ok=True)
+    fig.savefig(outdir / name, dpi=150, bbox_inches="tight")
     plt.close(fig)
     return name
 

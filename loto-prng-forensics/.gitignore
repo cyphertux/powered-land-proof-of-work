@@ -18,3 +18,7 @@ __pycache__/
 
 # Version web du rapport (python -m lotoforensics web)
 reports/web/
+
+# Phase 2 : détail du backtest tirage par tirage (dérivé des rapports FDJ) et version web
+reports/strategie/resultats/cache/
+reports/strategie/web/

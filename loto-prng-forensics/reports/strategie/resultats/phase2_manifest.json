@@ -1,0 +1,36 @@
+{
+  "r4_complet_lag1": {
+    "somme": 0.045745920189485416,
+    "petits_1_24": 0.05221294118123391
+  },
+  "puissance_F": 0.3957173527662136,
+  "r_F_test": -0.07815007774686472,
+  "version": "1.0.0",
+  "duree_s": 29.1,
+  "n_port": 10000,
+  "seed": 20261212,
+  "n": 2846,
+  "dernier": "2026-12-12",
+  "sha256": "37582df943e8d0f6e25f1b4c7399da4927bdb64aed10c83fab186dd68530164c",
+  "chosen": {
+    "A": "A demi-vie 100 tirages",
+    "B": "B déficit sur 100 tirages",
+    "C": "C associations depuis 2008 + sentinelle"
+  },
+  "chance_factor_E": 1.2592236177954461,
+  "base_multipliers": {
+    "2": 1.0212678762434548,
+    "3": 1.0556695629940167,
+    "4": 1.1162786786228813
+  },
+  "e_grid": [
+    35,
+    36,
+    39,
+    40,
+    46
+  ],
+  "random_test_M_mean": 0.5102459777632439,
+  "random_test_gain_mean": 0.7519307717462411,
+  "n_specs": 13
+}

@@ -1,0 +1,657 @@
+{
+  "titre": "Pré-enregistrement lotoforensics, phase 2 : grilles du bloc 1",
+  "version_lotoforensics": "1.0.0",
+  "genere_le_utc": "2026-12-13T02:34:54Z",
+  "donnees": {
+    "dernier_tirage": "2026-12-12",
+    "tirages_5_49": 2846,
+    "sha256_SHA256SUMS": "d2e03384271d1b905c02bb15b95c1d8fc15b512468567faa5ce2b807d74b27c5"
+  },
+  "code_sha256": {
+    "strategies.py": "2bc96b2123c48ca769bf270ceb46aaa476d9f7662f80f77289da5dd7b1ba25c4",
+    "popularity.py": "92a5fe28b779ac9d1651ca88a77c877f7a4bbf69c244ca28870cf63a47308b6f",
+    "phase2.py": "f4fd2c8bd3e36aef56c0ee07a39bac4ecb4711b8886b58d8e42b7e614f540f09"
+  },
+  "graine": 20261212,
+  "strategies": {
+    "A": {
+      "regle": "k-ième meilleure combinaison des moyennes exponentielles de présence",
+      "demi_vie_tirages": 100,
+      "chance": "plus forte moyenne exponentielle"
+    },
+    "B": {
+      "regle": "k-ième meilleure combinaison de −z(sorties sur W tirages) + poids × z(retard)",
+      "fenetre_W": 100,
+      "poids_retard": 0,
+      "chance": "même score sur les 10 numéros Chance"
+    },
+    "C": {
+      "regle": "k-ième meilleure clique de 5 numéros maximisant la somme des écarts réduits de co-occurrence des 10 paires",
+      "fenetre": "depuis 2008",
+      "sentinelle_serielle": {
+        "fenetre": 312,
+        "alpha": 0.01,
+        "action": "si allumée, la 1re grille du bloc reprend le dernier tirage"
+      },
+      "chance": "plus forte co-occurrence numéro × Chance avec la grille n° 1"
+    },
+    "D": {
+      "regle": "pour chaque tirage, 5 numéros les moins couverts par A, B, C, E puis par les grilles D précédentes du bloc, départage aléatoire graine fixe",
+      "chance": "la moins utilisée par les autres grilles"
+    },
+    "E": {
+      "regle": "k-ième combinaison la moins populaire (modèles u2-u4 pondérés par l'espérance de gain) parmi les 22 numéros les moins joués, sans suite de 3, au plus 2 numéros de même finale, au plus 4 numéros dans une même dizaine du bulletin",
+      "source_du_score": "u",
+      "chance": "la moins choisie par les joueurs"
+    },
+    "T": {
+      "regle": "uniforme, graine = SHA-256('lotoforensics-temoin-' + date)"
+    }
+  },
+  "tirages": [
+    {
+      "date": "2026-12-14",
+      "jour": "lundi",
+      "grilles": {
+        "A": {
+          "numeros": [
+            18,
+            30,
+            31,
+            32,
+            45
+          ],
+          "chance": 3,
+          "multiplicateurs_rapport": {
+            "2": 1.054,
+            "3": 1.165,
+            "4": 1.396
+          },
+          "part_joueurs_chance": 0.106,
+          "confiance": "très faible",
+          "justification": "Grille n° 1 des combinaisons au plus fort poids récent (moyenne exponentielle, demi-vie 100 tirages). Rang de chaque numéro : 18 (4e), 30 (1er), 31 (5e), 32 (2e), 45 (3e). Chance 3 : la plus sortie récemment."
+        },
+        "B": {
+          "numeros": [
+            11,
+            12,
+            40,
+            42,
+            43
+          ],
+          "chance": 6,
+          "multiplicateurs_rapport": {
+            "2": 1.009,
+            "3": 1.029,
+            "4": 1.076
+          },
+          "part_joueurs_chance": 0.0935,
+          "confiance": "très faible",
+          "justification": "Numéros les plus en déficit sur les 100 derniers tirages (attendu : 10,2 sorties). Sorties observées : 11 (3), 12 (6), 40 (7), 42 (6), 43 (5). Chance 6 : la moins sortie sur 100 tirages."
+        },
+        "C": {
+          "numeros": [
+            1,
+            3,
+            13,
+            22,
+            31
+          ],
+          "chance": 1,
+          "multiplicateurs_rapport": {
+            "2": 0.93,
+            "3": 0.81,
+            "4": 0.631
+          },
+          "part_joueurs_chance": 0.077,
+          "confiance": "très faible",
+          "justification": "Clique de 5 numéros dont les 10 paires sont sorties ensemble plus souvent qu'attendu depuis 2008 (somme des écarts réduits : 17,9). Sentinelle sérielle éteinte (26 paires de tirages consécutifs à 2 numéros communs ou plus sur 312, p = 0,31) : aucune reprise du dernier tirage. Chance 1 : la plus associée aux numéros de la grille n° 1."
+        },
+        "D": {
+          "numeros": [
+            4,
+            8,
+            14,
+            29,
+            38
+          ],
+          "chance": 8,
+          "multiplicateurs_rapport": {
+            "2": 0.977,
+            "3": 0.929,
+            "4": 0.827
+          },
+          "part_joueurs_chance": 0.1028,
+          "confiance": "nulle sur la prédiction, certaine sur la diversification",
+          "justification": "Numéros absents des grilles A, B, C et E de ce tirage (18 numéros couverts) et des grilles D précédentes du bloc. Chance 8 : la moins utilisée par les autres grilles."
+        },
+        "E": {
+          "numeros": [
+            35,
+            36,
+            39,
+            40,
+            46
+          ],
+          "chance": 1,
+          "multiplicateurs_rapport": {
+            "2": 1.169,
+            "3": 1.518,
+            "4": 2.127
+          },
+          "part_joueurs_chance": 0.077,
+          "confiance": "élevée sur le rapport, nulle sur la probabilité de gagner",
+          "justification": "Combinaison parmi les moins jouées. Taux de jeu estimé de chaque numéro (100 = moyenne) : 35 (68), 36 (73), 39 (73), 40 (78), 46 (80). Chance 1 : choisie par 7,7 % des joueurs (10 % si uniforme)."
+        },
+        "T": {
+          "numeros": [
+            4,
+            14,
+            22,
+            34,
+            44
+          ],
+          "chance": 4,
+          "multiplicateurs_rapport": {
+            "2": 1.007,
+            "3": 1.004,
+            "4": 0.982
+          },
+          "part_joueurs_chance": 0.0989,
+          "confiance": "sans objet",
+          "justification": "Grille uniforme, graine = SHA-256 de « lotoforensics-temoin-<date> » : référence pour la comparaison."
+        }
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "jour": "mercredi",
+      "grilles": {
+        "A": {
+          "numeros": [
+            4,
+            18,
+            30,
+            32,
+            45
+          ],
+          "chance": 3,
+          "multiplicateurs_rapport": {
+            "2": 1.032,
+            "3": 1.092,
+            "4": 1.191
+          },
+          "part_joueurs_chance": 0.106,
+          "confiance": "très faible",
+          "justification": "Grille n° 2 des combinaisons au plus fort poids récent (moyenne exponentielle, demi-vie 100 tirages). Rang de chaque numéro : 4 (6e), 18 (4e), 30 (1er), 32 (2e), 45 (3e). Chance 3 : la plus sortie récemment."
+        },
+        "B": {
+          "numeros": [
+            11,
+            12,
+            42,
+            43,
+            44
+          ],
+          "chance": 6,
+          "multiplicateurs_rapport": {
+            "2": 0.992,
+            "3": 0.997,
+            "4": 1.053
+          },
+          "part_joueurs_chance": 0.0935,
+          "confiance": "très faible",
+          "justification": "Numéros les plus en déficit sur les 100 derniers tirages (attendu : 10,2 sorties). Sorties observées : 11 (3), 12 (6), 42 (6), 43 (5), 44 (7). Chance 6 : la moins sortie sur 100 tirages."
+        },
+        "C": {
+          "numeros": [
+            1,
+            3,
+            13,
+            31,
+            49
+          ],
+          "chance": 1,
+          "multiplicateurs_rapport": {
+            "2": 0.957,
+            "3": 0.879,
+            "4": 0.775
+          },
+          "part_joueurs_chance": 0.077,
+          "confiance": "très faible",
+          "justification": "Clique de 5 numéros dont les 10 paires sont sorties ensemble plus souvent qu'attendu depuis 2008 (somme des écarts réduits : 17,1). Sentinelle sérielle éteinte (26 paires de tirages consécutifs à 2 numéros communs ou plus sur 312, p = 0,31) : aucune reprise du dernier tirage. Chance 1 : la plus associée aux numéros de la grille n° 1."
+        },
+        "D": {
+          "numeros": [
+            9,
+            15,
+            16,
+            23,
+            25
+          ],
+          "chance": 7,
+          "multiplicateurs_rapport": {
+            "2": 0.94,
+            "3": 0.852,
+            "4": 0.729
+          },
+          "part_joueurs_chance": 0.1409,
+          "confiance": "nulle sur la prédiction, certaine sur la diversification",
+          "justification": "Numéros absents des grilles A, B, C et E de ce tirage (19 numéros couverts) et des grilles D précédentes du bloc. Chance 7 : la moins utilisée par les autres grilles."
+        },
+        "E": {
+          "numeros": [
+            32,
+            35,
+            36,
+            40,
+            41
+          ],
+          "chance": 1,
+          "multiplicateurs_rapport": {
+            "2": 1.163,
+            "3": 1.493,
+            "4": 2.089
+          },
+          "part_joueurs_chance": 0.077,
+          "confiance": "élevée sur le rapport, nulle sur la probabilité de gagner",
+          "justification": "Combinaison parmi les moins jouées. Taux de jeu estimé de chaque numéro (100 = moyenne) : 32 (71), 35 (68), 36 (73), 40 (78), 41 (80). Chance 1 : choisie par 7,7 % des joueurs (10 % si uniforme)."
+        },
+        "T": {
+          "numeros": [
+            14,
+            31,
+            36,
+            44,
+            46
+          ],
+          "chance": 6,
+          "multiplicateurs_rapport": {
+            "2": 1.084,
+            "3": 1.207,
+            "4": 1.326
+          },
+          "part_joueurs_chance": 0.0935,
+          "confiance": "sans objet",
+          "justification": "Grille uniforme, graine = SHA-256 de « lotoforensics-temoin-<date> » : référence pour la comparaison."
+        }
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "jour": "samedi",
+      "grilles": {
+        "A": {
+          "numeros": [
+            4,
+            30,
+            31,
+            32,
+            45
+          ],
+          "chance": 3,
+          "multiplicateurs_rapport": {
+            "2": 1.056,
+            "3": 1.179,
+            "4": 1.495
+          },
+          "part_joueurs_chance": 0.106,
+          "confiance": "très faible",
+          "justification": "Grille n° 3 des combinaisons au plus fort poids récent (moyenne exponentielle, demi-vie 100 tirages). Rang de chaque numéro : 4 (6e), 30 (1er), 31 (5e), 32 (2e), 45 (3e). Chance 3 : la plus sortie récemment."
+        },
+        "B": {
+          "numeros": [
+            11,
+            12,
+            42,
+            43,
+            47
+          ],
+          "chance": 6,
+          "multiplicateurs_rapport": {
+            "2": 1.0,
+            "3": 1.009,
+            "4": 1.048
+          },
+          "part_joueurs_chance": 0.0935,
+          "confiance": "très faible",
+          "justification": "Numéros les plus en déficit sur les 100 derniers tirages (attendu : 10,2 sorties). Sorties observées : 11 (3), 12 (6), 42 (6), 43 (5), 47 (7). Chance 6 : la moins sortie sur 100 tirages."
+        },
+        "C": {
+          "numeros": [
+            5,
+            6,
+            13,
+            15,
+            24
+          ],
+          "chance": 1,
+          "multiplicateurs_rapport": {
+            "2": 0.902,
+            "3": 0.754,
+            "4": 0.579
+          },
+          "part_joueurs_chance": 0.077,
+          "confiance": "très faible",
+          "justification": "Clique de 5 numéros dont les 10 paires sont sorties ensemble plus souvent qu'attendu depuis 2008 (somme des écarts réduits : 16,7). Sentinelle sérielle éteinte (26 paires de tirages consécutifs à 2 numéros communs ou plus sur 312, p = 0,31) : aucune reprise du dernier tirage. Chance 1 : la plus associée aux numéros de la grille n° 1."
+        },
+        "D": {
+          "numeros": [
+            1,
+            10,
+            26,
+            28,
+            49
+          ],
+          "chance": 10,
+          "multiplicateurs_rapport": {
+            "2": 0.962,
+            "3": 0.897,
+            "4": 0.829
+          },
+          "part_joueurs_chance": 0.0794,
+          "confiance": "nulle sur la prédiction, certaine sur la diversification",
+          "justification": "Numéros absents des grilles A, B, C et E de ce tirage (20 numéros couverts) et des grilles D précédentes du bloc. Chance 10 : la moins utilisée par les autres grilles."
+        },
+        "E": {
+          "numeros": [
+            35,
+            36,
+            40,
+            41,
+            46
+          ],
+          "chance": 1,
+          "multiplicateurs_rapport": {
+            "2": 1.167,
+            "3": 1.5,
+            "4": 2.061
+          },
+          "part_joueurs_chance": 0.077,
+          "confiance": "élevée sur le rapport, nulle sur la probabilité de gagner",
+          "justification": "Combinaison parmi les moins jouées. Taux de jeu estimé de chaque numéro (100 = moyenne) : 35 (68), 36 (73), 40 (78), 41 (80), 46 (80). Chance 1 : choisie par 7,7 % des joueurs (10 % si uniforme)."
+        },
+        "T": {
+          "numeros": [
+            20,
+            29,
+            40,
+            41,
+            43
+          ],
+          "chance": 5,
+          "multiplicateurs_rapport": {
+            "2": 1.08,
+            "3": 1.209,
+            "4": 1.343
+          },
+          "part_joueurs_chance": 0.1152,
+          "confiance": "sans objet",
+          "justification": "Grille uniforme, graine = SHA-256 de « lotoforensics-temoin-<date> » : référence pour la comparaison."
+        }
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "jour": "lundi",
+      "grilles": {
+        "A": {
+          "numeros": [
+            10,
+            18,
+            30,
+            32,
+            45
+          ],
+          "chance": 3,
+          "multiplicateurs_rapport": {
+            "2": 1.017,
+            "3": 1.042,
+            "4": 1.069
+          },
+          "part_joueurs_chance": 0.106,
+          "confiance": "très faible",
+          "justification": "Grille n° 4 des combinaisons au plus fort poids récent (moyenne exponentielle, demi-vie 100 tirages). Rang de chaque numéro : 10 (7e), 18 (4e), 30 (1er), 32 (2e), 45 (3e). Chance 3 : la plus sortie récemment."
+        },
+        "B": {
+          "numeros": [
+            11,
+            12,
+            28,
+            42,
+            43
+          ],
+          "chance": 6,
+          "multiplicateurs_rapport": {
+            "2": 0.967,
+            "3": 0.926,
+            "4": 0.905
+          },
+          "part_joueurs_chance": 0.0935,
+          "confiance": "très faible",
+          "justification": "Numéros les plus en déficit sur les 100 derniers tirages (attendu : 10,2 sorties). Sorties observées : 11 (3), 12 (6), 28 (7), 42 (6), 43 (5). Chance 6 : la moins sortie sur 100 tirages."
+        },
+        "C": {
+          "numeros": [
+            3,
+            13,
+            15,
+            24,
+            41
+          ],
+          "chance": 1,
+          "multiplicateurs_rapport": {
+            "2": 0.958,
+            "3": 0.886,
+            "4": 0.779
+          },
+          "part_joueurs_chance": 0.077,
+          "confiance": "très faible",
+          "justification": "Clique de 5 numéros dont les 10 paires sont sorties ensemble plus souvent qu'attendu depuis 2008 (somme des écarts réduits : 16,5). Sentinelle sérielle éteinte (26 paires de tirages consécutifs à 2 numéros communs ou plus sur 312, p = 0,31) : aucune reprise du dernier tirage. Chance 1 : la plus associée aux numéros de la grille n° 1."
+        },
+        "D": {
+          "numeros": [
+            2,
+            6,
+            20,
+            21,
+            36
+          ],
+          "chance": 4,
+          "multiplicateurs_rapport": {
+            "2": 0.994,
+            "3": 1.002,
+            "4": 1.071
+          },
+          "part_joueurs_chance": 0.0989,
+          "confiance": "nulle sur la prédiction, certaine sur la diversification",
+          "justification": "Numéros absents des grilles A, B, C et E de ce tirage (20 numéros couverts) et des grilles D précédentes du bloc. Chance 4 : la moins utilisée par les autres grilles."
+        },
+        "E": {
+          "numeros": [
+            34,
+            35,
+            39,
+            40,
+            46
+          ],
+          "chance": 1,
+          "multiplicateurs_rapport": {
+            "2": 1.163,
+            "3": 1.499,
+            "4": 2.085
+          },
+          "part_joueurs_chance": 0.077,
+          "confiance": "élevée sur le rapport, nulle sur la probabilité de gagner",
+          "justification": "Combinaison parmi les moins jouées. Taux de jeu estimé de chaque numéro (100 = moyenne) : 34 (73), 35 (68), 39 (73), 40 (78), 46 (80). Chance 1 : choisie par 7,7 % des joueurs (10 % si uniforme)."
+        },
+        "T": {
+          "numeros": [
+            4,
+            10,
+            23,
+            27,
+            28
+          ],
+          "chance": 10,
+          "multiplicateurs_rapport": {
+            "2": 0.926,
+            "3": 0.821,
+            "4": 0.703
+          },
+          "part_joueurs_chance": 0.0794,
+          "confiance": "sans objet",
+          "justification": "Grille uniforme, graine = SHA-256 de « lotoforensics-temoin-<date> » : référence pour la comparaison."
+        }
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "jour": "mercredi",
+      "grilles": {
+        "A": {
+          "numeros": [
+            10,
+            30,
+            31,
+            32,
+            45
+          ],
+          "chance": 3,
+          "multiplicateurs_rapport": {
+            "2": 1.04,
+            "3": 1.127,
+            "4": 1.341
+          },
+          "part_joueurs_chance": 0.106,
+          "confiance": "très faible",
+          "justification": "Grille n° 5 des combinaisons au plus fort poids récent (moyenne exponentielle, demi-vie 100 tirages). Rang de chaque numéro : 10 (7e), 30 (1er), 31 (5e), 32 (2e), 45 (3e). Chance 3 : la plus sortie récemment."
+        },
+        "B": {
+          "numeros": [
+            11,
+            40,
+            42,
+            43,
+            44
+          ],
+          "chance": 6,
+          "multiplicateurs_rapport": {
+            "2": 1.061,
+            "3": 1.161,
+            "4": 1.303
+          },
+          "part_joueurs_chance": 0.0935,
+          "confiance": "très faible",
+          "justification": "Numéros les plus en déficit sur les 100 derniers tirages (attendu : 10,2 sorties). Sorties observées : 11 (3), 40 (7), 42 (6), 43 (5), 44 (7). Chance 6 : la moins sortie sur 100 tirages."
+        },
+        "C": {
+          "numeros": [
+            5,
+            13,
+            15,
+            24,
+            41
+          ],
+          "chance": 1,
+          "multiplicateurs_rapport": {
+            "2": 0.949,
+            "3": 0.861,
+            "4": 0.74
+          },
+          "part_joueurs_chance": 0.077,
+          "confiance": "très faible",
+          "justification": "Clique de 5 numéros dont les 10 paires sont sorties ensemble plus souvent qu'attendu depuis 2008 (somme des écarts réduits : 16,5). Sentinelle sérielle éteinte (26 paires de tirages consécutifs à 2 numéros communs ou plus sur 312, p = 0,31) : aucune reprise du dernier tirage. Chance 1 : la plus associée aux numéros de la grille n° 1."
+        },
+        "D": {
+          "numeros": [
+            3,
+            17,
+            18,
+            22,
+            48
+          ],
+          "chance": 5,
+          "multiplicateurs_rapport": {
+            "2": 0.96,
+            "3": 0.916,
+            "4": 0.919
+          },
+          "part_joueurs_chance": 0.1152,
+          "confiance": "nulle sur la prédiction, certaine sur la diversification",
+          "justification": "Numéros absents des grilles A, B, C et E de ce tirage (17 numéros couverts) et des grilles D précédentes du bloc. Chance 5 : la moins utilisée par les autres grilles."
+        },
+        "E": {
+          "numeros": [
+            32,
+            34,
+            35,
+            40,
+            41
+          ],
+          "chance": 1,
+          "multiplicateurs_rapport": {
+            "2": 1.158,
+            "3": 1.472,
+            "4": 2.039
+          },
+          "part_joueurs_chance": 0.077,
+          "confiance": "élevée sur le rapport, nulle sur la probabilité de gagner",
+          "justification": "Combinaison parmi les moins jouées. Taux de jeu estimé de chaque numéro (100 = moyenne) : 32 (71), 34 (73), 35 (68), 40 (78), 41 (80). Chance 1 : choisie par 7,7 % des joueurs (10 % si uniforme)."
+        },
+        "T": {
+          "numeros": [
+            17,
+            21,
+            22,
+            45,
+            49
+          ],
+          "chance": 1,
+          "multiplicateurs_rapport": {
+            "2": 0.991,
+            "3": 0.972,
+            "4": 0.933
+          },
+          "part_joueurs_chance": 0.077,
+          "confiance": "sans objet",
+          "justification": "Grille uniforme, graine = SHA-256 de « lotoforensics-temoin-<date> » : référence pour la comparaison."
+        }
+      }
+    }
+  ],
+  "protocole": {
+    "metrique_principale": "nombre moyen de bons numéros (sur 5) par grille, comparé à 25/49 = 0,5102",
+    "test_principal": "z unilatéral exact (somme d'hypergéométriques), famille {A, B, C, D, E}, Holm, alpha global 5 %",
+    "horizon_principal_tirages": 312,
+    "point_de_futilite_tirages": 156,
+    "regle_de_futilite": "à 156 tirages, une stratégie dont le nombre moyen de bons numéros est inférieur à 25/49 est arrêtée (règle non contraignante pour l'erreur de type I)",
+    "suivi_continu": "e-processus de pari, lambda = 0.1, arrêt anticipé si e-valeur >= 100 (validité à tout instant, inégalité de Ville, Bonferroni)",
+    "famille_E": {
+      "E1": "corrélation > 0 entre popularité prédite et popularité mesurée u2 de chaque tirage futur, évaluée à 30 tirages",
+      "E2": "écart log moyen > 0 entre le rapport touché par les grilles E gagnantes et le rapport moyen du rang (rangs 3 à 8)",
+      "correction": "Holm, alpha 5 %"
+    },
+    "hypothese_exploratoire_F": {
+      "enonce": "corrélation négative entre les sommes de deux tirages consécutifs (observée sur 2017-2026, absente sur 2012-2017)",
+      "test": "corrélation de retard 1 des sommes < 0, unilatéral, à 312 tirages, hors famille principale ; aucune grille n'en dépend"
+    },
+    "secondaires": [
+      "P(au moins 2 bons numéros)",
+      "numéros Chance trouvés (10 % attendu)",
+      "gain par grille hors rangs 1 et 2",
+      "comparaison à 10 000 portefeuilles uniformes"
+    ],
+    "regles": [
+      "aucun paramètre ne change rétroactivement ; toute modification crée une nouvelle stratégie évaluée à partir de zéro",
+      "si la FDJ décale ou supprime un tirage, les grilles s'appliquent dans l'ordre aux tirages principaux suivants",
+      "un changement de règles du jeu arrête le protocole (pas de mélange de régimes)",
+      "évaluation sur le tirage principal seulement (second tirage hors protocole)"
+    ]
+  },
+  "esperance_hors_rangs_1_2": {
+    "grille_uniforme_eur": 0.7487,
+    "grille_E_eur": 1.0033,
+    "mise_eur": 2.2
+  }
+}

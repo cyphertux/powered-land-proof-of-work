@@ -5,6 +5,7 @@
   python -m lotoforensics report          # régénère figures et rapport depuis reports/results/
   python -m lotoforensics web             # version web du rapport (reports/web/, figures séparées)
   python -m lotoforensics ingest          # base consolidée et contrôles qualité seulement
+  python -m lotoforensics strategie [--web]  # phase 2 : stratégies, backtest, protocole, grilles pré-enregistrées
 """
 from __future__ import annotations
 
@@ -34,7 +35,18 @@ def main(argv=None) -> int:
     sub.add_parser("ingest", help="import, normalisation, contrôles et base SQLite")
     w = sub.add_parser("web", help="version web du rapport : index.html et figures séparées")
     w.add_argument("--out", default=None, help="dossier de sortie (défaut : reports/web)")
+    s2 = sub.add_parser("strategie", help="phase 2 : stratégies, backtest, protocole et grilles du prochain bloc")
+    s2.add_argument("--portefeuilles", type=int, default=10_000, help="portefeuilles aléatoires de référence")
+    s2.add_argument("--web", action="store_true", help="écrit aussi la version web (reports/strategie/web)")
     a = ap.parse_args(argv)
+
+    if a.cmd == "strategie":
+        from .phase2 import run as run_phase2
+        run_phase2(n_port=a.portefeuilles)
+        if a.web:
+            from .phase2_report import write_web as write_web2
+            write_web2()
+        return 0
 
     if a.cmd == "ingest":
         from .pipeline import step_data
