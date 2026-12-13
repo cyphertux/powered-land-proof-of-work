@@ -1,0 +1,12 @@
+check,status,count,detail
+unicite_date_tirage,OK,0,"chaque couple (date, n° de tirage) est unique"
+lignes_identiques,OK,0,aucune ligne dupliquée
+valeurs_et_combinaisons,OK,0,"bornes, unicité intra-tirage, complémentaire, Chance, cohérence avec la combinaison triée publiée"
+jour_de_tirage,OK,0,libellé du jour cohérent avec la date dans tous les fichiers
+couverture_calendaire,ATTENTION,1,dates de tirage attendues absentes : R1:semaine 1976-S22
+tirages_hors_calendrier,OK,0,tirages à une date hors calendrier habituel : aucun
+completude_second_1990,OK,0,1886 jours avec 2e tirage sur 1886 jours de tirage du régime R3
+completude_second_2019,OK,0,1112 jours avec 2e tirage sur 1112 jours de tirage du régime R7
+frontieres_fichiers,ATTENTION,1,loto.csv (2008-10-04) -> nouveau_loto.csv (2008-10-06) : continu; nouveau_loto.csv (2017-03-04) -> loto2017.csv (2017-03-06) : continu; loto2017.csv (2019-02-25) -> loto_201902.csv (2019-02-27) : continu; loto_201902.csv (2019-11-02) -> loto_201911.csv (2019-11-06) : date(s) attendue(s) absente(s) ['2019-11-04']
+numerotation_fdj,ATTENTION,5,1987-01-03_T1: année d'identifiant 1986; 1988-01-02_T1: année d'identifiant 1987; 1993-01-02_T1: année d'identifiant 1992; 1994-01-01_T1: année d'identifiant 1993; 2019: saut de numérotation 131 -> 133 (2019-11-02 -> 2019-11-06)
+ordre_de_sortie,OK,0,principal: 24/2846 tirages publiés triés (attendu 23.72 si ordre de sortie); principal: 3/2972 tirages publiés triés (attendu 4.13 si ordre de sortie); second_1990: 2/1886 tirages publiés triés (attendu 2.62 si ordre de sortie); second_2019: 1112/1112 tirages publiés triés (attendu 9.27 si ordre de sortie)

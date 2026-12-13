@@ -1,0 +1,3 @@
+bibliotheque,graines_testees,attendu_poisson,reproductions_exactes,p_poisson_bilaterale,chance_correcte,p_chance,ks_offsets_uniformes
+msvc_rand,40985246,21.49330845505023,13,0.06981815053359193,0,1.0,0.0009079825114180573
+java_util_Random,40985246,21.49330845505023,19,0.6890682867372012,0,1.0,0.4173575668428403

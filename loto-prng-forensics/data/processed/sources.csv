@@ -1,0 +1,6 @@
+source_file,archive,formula,description,rows,sha256
+loto.csv,loto_197605,6/49+C,"Ancien Loto : 6 numéros sur 49 + numéro complémentaire, mai 1976 - octobre 2008",4858,4444f46a5e3350c96f18a287cdf83f9deaf3d62dce9bd42188808b8fa373a483
+nouveau_loto.csv,loto_200810,5/49+N,"Nouveau Loto : 5 numéros sur 49 + numéro Chance (1-10), octobre 2008 - mars 2017",1317,0823a148e8d177daf2b0c4f0a586bb14ccc4b2b2dba112a7b958ec76b09d8d66
+loto2017.csv,loto_201703,5/49+N,"Loto 2017 : même tirage, nouveaux rangs, codes gagnants, mars 2017 - février 2019",310,bb94c49747b0b8412f6461e0b6d40f811e411499ec0657f540f9dbdd4c503472
+loto_201902.csv,loto_201902,5/49+N,"Loto février 2019 : même tirage, février 2019 - novembre 2019",107,3bdfb1024ae42a44d4b29e92a5c049a7240cae707c7c099a948bf87013fd53da
+loto_201911.csv,loto_201911,5/49+N,Loto depuis novembre 2019 : tirage principal + 2nd tirage (5/49 sans Chance),1112,9f5647e839423cca88f8f729377f2455a601551959e311049a36b2679ac3a3d7

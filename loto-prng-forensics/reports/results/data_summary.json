@@ -1,0 +1,198 @@
+{
+ "tirages": 8816,
+ "par_type": {
+  "principal": 5818,
+  "second_1990": 1886,
+  "second_2019": 1112
+ },
+ "par_regime": [
+  {
+   "regime": "R1",
+   "tirage": 1,
+   "n": 407
+  },
+  {
+   "regime": "R2",
+   "tirage": 1,
+   "n": 679
+  },
+  {
+   "regime": "R3",
+   "tirage": 1,
+   "n": 1886
+  },
+  {
+   "regime": "R3",
+   "tirage": 2,
+   "n": 1886
+  },
+  {
+   "regime": "R4",
+   "tirage": 1,
+   "n": 1317
+  },
+  {
+   "regime": "R5",
+   "tirage": 1,
+   "n": 310
+  },
+  {
+   "regime": "R6",
+   "tirage": 1,
+   "n": 107
+  },
+  {
+   "regime": "R7",
+   "tirage": 1,
+   "n": 1112
+  },
+  {
+   "regime": "R7",
+   "tirage": 2,
+   "n": 1112
+  }
+ ],
+ "codes_gagnants": 15290,
+ "joker": 3781,
+ "lignes_gains": 60117,
+ "premiere_date": "1976-05-19",
+ "derniere_date": "2026-12-12",
+ "sources": [
+  {
+   "source_file": "loto.csv",
+   "archive": "loto_197605",
+   "formula": "6/49+C",
+   "description": "Ancien Loto : 6 numéros sur 49 + numéro complémentaire, mai 1976 - octobre 2008",
+   "rows": 4858,
+   "sha256": "4444f46a5e3350c96f18a287cdf83f9deaf3d62dce9bd42188808b8fa373a483"
+  },
+  {
+   "source_file": "nouveau_loto.csv",
+   "archive": "loto_200810",
+   "formula": "5/49+N",
+   "description": "Nouveau Loto : 5 numéros sur 49 + numéro Chance (1-10), octobre 2008 - mars 2017",
+   "rows": 1317,
+   "sha256": "0823a148e8d177daf2b0c4f0a586bb14ccc4b2b2dba112a7b958ec76b09d8d66"
+  },
+  {
+   "source_file": "loto2017.csv",
+   "archive": "loto_201703",
+   "formula": "5/49+N",
+   "description": "Loto 2017 : même tirage, nouveaux rangs, codes gagnants, mars 2017 - février 2019",
+   "rows": 310,
+   "sha256": "bb94c49747b0b8412f6461e0b6d40f811e411499ec0657f540f9dbdd4c503472"
+  },
+  {
+   "source_file": "loto_201902.csv",
+   "archive": "loto_201902",
+   "formula": "5/49+N",
+   "description": "Loto février 2019 : même tirage, février 2019 - novembre 2019",
+   "rows": 107,
+   "sha256": "3bdfb1024ae42a44d4b29e92a5c049a7240cae707c7c099a948bf87013fd53da"
+  },
+  {
+   "source_file": "loto_201911.csv",
+   "archive": "loto_201911",
+   "formula": "5/49+N",
+   "description": "Loto depuis novembre 2019 : tirage principal + 2nd tirage (5/49 sans Chance)",
+   "rows": 1112,
+   "sha256": "9f5647e839423cca88f8f729377f2455a601551959e311049a36b2679ac3a3d7"
+  }
+ ],
+ "faits": {
+  "R1_substitutions": 35,
+  "R1_missing_weeks": [
+   "1976-S22"
+  ],
+  "missing_draw_dates": [
+   [
+    "R1",
+    "semaine 1976-S22"
+   ]
+  ],
+  "extra_draw_dates": [],
+  "file_boundaries": [
+   {
+    "file_a": "loto.csv",
+    "last_a": "2008-10-04",
+    "file_b": "nouveau_loto.csv",
+    "first_b": "2008-10-06",
+    "expected_between": []
+   },
+   {
+    "file_a": "nouveau_loto.csv",
+    "last_a": "2017-03-04",
+    "file_b": "loto2017.csv",
+    "first_b": "2017-03-06",
+    "expected_between": []
+   },
+   {
+    "file_a": "loto2017.csv",
+    "last_a": "2019-02-25",
+    "file_b": "loto_201902.csv",
+    "first_b": "2019-02-27",
+    "expected_between": []
+   },
+   {
+    "file_a": "loto_201902.csv",
+    "last_a": "2019-11-02",
+    "file_b": "loto_201911.csv",
+    "first_b": "2019-11-06",
+    "expected_between": [
+     "2019-11-04"
+    ]
+   }
+  ],
+  "numbering_issues": [
+   "1987-01-03_T1: année d'identifiant 1986",
+   "1988-01-02_T1: année d'identifiant 1987",
+   "1993-01-02_T1: année d'identifiant 1992",
+   "1994-01-01_T1: année d'identifiant 1993",
+   "2019: saut de numérotation 131 -> 133 (2019-11-02 -> 2019-11-06)"
+  ],
+  "order_check": [
+   {
+    "draw_kind": "principal",
+    "k": 5,
+    "n": 2846,
+    "n_sorted": 24,
+    "expected_if_draw_order": 23.72,
+    "p_one_sided": 0.5040335570034675
+   },
+   {
+    "draw_kind": "principal",
+    "k": 6,
+    "n": 2972,
+    "n_sorted": 3,
+    "expected_if_draw_order": 4.13,
+    "p_one_sided": 0.4089133297244072
+   },
+   {
+    "draw_kind": "second_1990",
+    "k": 6,
+    "n": 1886,
+    "n_sorted": 2,
+    "expected_if_draw_order": 2.62,
+    "p_one_sided": 0.5135591772360333
+   },
+   {
+    "draw_kind": "second_2019",
+    "k": 5,
+    "n": 1112,
+    "n_sorted": 1112,
+    "expected_if_draw_order": 9.27,
+    "p_one_sided": 0.0
+   }
+  ]
+ },
+ "base": {
+  "draws": 8816,
+  "winning_codes": 15290,
+  "joker": 3781,
+  "prizes": 60117,
+  "sources": 5,
+  "regimes": 7,
+  "data_quality_checks": 11,
+  "data_quality_issues": 23
+ }
+}

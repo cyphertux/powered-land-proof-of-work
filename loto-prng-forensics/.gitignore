@@ -1,0 +1,17 @@
+# Données FDJ (tierces) : non redistribuées. Placer les cinq archives dans data/raw/ (voir README).
+data/raw/*.csv
+# Base consolidée : copie intégrale des archives, régénérée par `make data`
+data/processed/draws.csv
+data/processed/joker.csv
+data/processed/prizes.csv
+data/processed/winning_codes.csv
+data/processed/*.sqlite
+reports/results/codes_indexed.csv
+
+# Caches de simulation et sorties d'essai
+reports/results/cache/
+reports_quick/
+*.npy
+
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,388 @@
+{
+ "recouvrement": {
+  "regime_vise": "R5",
+  "p_ge2": 0.07453049058044432,
+  "par_regime": [
+   {
+    "regime": "R4",
+    "paires": 1316,
+    "observe": [
+     773,
+     444,
+     88,
+     11
+    ],
+    "attendu": [
+     749.5,
+     468.4,
+     91.4,
+     6.7
+    ],
+    "moyenne": 0.49620060790273557,
+    "moyenne_attendue": 0.5102040816326531,
+    "chi2": 4.930021373747456,
+    "ddl": 3,
+    "p_chi2": 0.17699362753881046,
+    "n_ge2": 99,
+    "attendu_ge2": 98.08212560386472,
+    "p_binom_ge2": 0.47658603152748114
+   },
+   {
+    "regime": "R5",
+    "paires": 309,
+    "observe": [
+     163,
+     99,
+     45,
+     2
+    ],
+    "attendu": [
+     176.0,
+     110.0,
+     21.5,
+     1.6
+    ],
+    "moyenne": 0.6310679611650486,
+    "moyenne_attendue": 0.5102040816326531,
+    "chi2": 27.991604568100385,
+    "ddl": 3,
+    "p_chi2": 3.646803435764726e-06,
+    "n_ge2": 47,
+    "attendu_ge2": 23.029921589357297,
+    "p_binom_ge2": 2.7906738661361733e-06
+   },
+   {
+    "regime": "R6",
+    "paires": 106,
+    "observe": [
+     61,
+     36,
+     8,
+     1
+    ],
+    "attendu": [
+     60.4,
+     37.7,
+     7.4,
+     0.5
+    ],
+    "moyenne": 0.5188679245283019,
+    "moyenne_attendue": 0.5102040816326531,
+    "chi2": 0.5376260184395691,
+    "ddl": 3,
+    "p_chi2": 0.9105507048479328,
+    "n_ge2": 9,
+    "attendu_ge2": 7.900232001527098,
+    "p_binom_ge2": 0.3929090429392606
+   },
+   {
+    "regime": "R7",
+    "paires": 1111,
+    "observe": [
+     634,
+     393,
+     80,
+     4
+    ],
+    "attendu": [
+     632.7,
+     395.5,
+     77.2,
+     5.6
+    ],
+    "moyenne": 0.5085508550855086,
+    "moyenne_attendue": 0.5102040816326531,
+    "chi2": 0.5992161198130675,
+    "ddl": 3,
+    "p_chi2": 0.8966118013493334,
+    "n_ge2": 84,
+    "attendu_ge2": 82.80337503487364,
+    "p_binom_ge2": 0.46188951528472183
+   }
+  ],
+  "vise": {
+   "paires": 309,
+   "n_ge2": 47,
+   "attendu_ge2": 23.029921589357297,
+   "par_retard": [
+    {
+     "retard": 1,
+     "paires": 309,
+     "n_ge2": 47,
+     "attendu": 23.029921589357297
+    },
+    {
+     "retard": 2,
+     "paires": 308,
+     "n_ge2": 21,
+     "attendu": 22.95539109877685
+    },
+    {
+     "retard": 3,
+     "paires": 307,
+     "n_ge2": 26,
+     "attendu": 22.880860608196407
+    },
+    {
+     "retard": 4,
+     "paires": 306,
+     "n_ge2": 26,
+     "attendu": 22.806330117615964
+    },
+    {
+     "retard": 5,
+     "paires": 305,
+     "n_ge2": 19,
+     "attendu": 22.731799627035517
+    },
+    {
+     "retard": 6,
+     "paires": 304,
+     "n_ge2": 26,
+     "attendu": 22.657269136455074
+    }
+   ],
+   "par_ecart": [
+    {
+     "ecart_jours": 2,
+     "paires": 206,
+     "n_ge2": 33,
+     "attendu": 15.35328105957153
+    },
+    {
+     "ecart_jours": 3,
+     "paires": 103,
+     "n_ge2": 14,
+     "attendu": 7.676640529785765
+    }
+   ],
+   "par_trimestre": [
+    {
+     "trimestre": "2016T1",
+     "paires": 39,
+     "n_ge2": 4,
+     "attendu": 2.9066891326373288
+    },
+    {
+     "trimestre": "2016T2",
+     "paires": 39,
+     "n_ge2": 3,
+     "attendu": 2.9066891326373288
+    },
+    {
+     "trimestre": "2016T3",
+     "paires": 39,
+     "n_ge2": 1,
+     "attendu": 2.9066891326373288
+    },
+    {
+     "trimestre": "2016T4",
+     "paires": 40,
+     "n_ge2": 2,
+     "attendu": 2.981219623217773
+    },
+    {
+     "trimestre": "2017T1",
+     "paires": 38,
+     "n_ge2": 4,
+     "attendu": 2.8321586420568843
+    },
+    {
+     "trimestre": "2017T2",
+     "paires": 39,
+     "n_ge2": 8,
+     "attendu": 2.9066891326373288
+    },
+    {
+     "trimestre": "2017T3",
+     "paires": 40,
+     "n_ge2": 6,
+     "attendu": 2.981219623217773
+    },
+    {
+     "trimestre": "2017T4",
+     "paires": 39,
+     "n_ge2": 4,
+     "attendu": 2.9066891326373288
+    },
+    {
+     "trimestre": "2018T1",
+     "paires": 39,
+     "n_ge2": 1,
+     "attendu": 2.9066891326373288
+    },
+    {
+     "trimestre": "2018T2",
+     "paires": 39,
+     "n_ge2": 5,
+     "attendu": 2.9066891326373288
+    },
+    {
+     "trimestre": "2018T3",
+     "paires": 39,
+     "n_ge2": 12,
+     "attendu": 2.9066891326373288
+    },
+    {
+     "trimestre": "2018T4",
+     "paires": 40,
+     "n_ge2": 6,
+     "attendu": 2.981219623217773
+    },
+    {
+     "trimestre": "2019T1",
+     "paires": 38,
+     "n_ge2": 3,
+     "attendu": 2.8321586420568843
+    },
+    {
+     "trimestre": "2019T2",
+     "paires": 39,
+     "n_ge2": 5,
+     "attendu": 2.9066891326373288
+    },
+    {
+     "trimestre": "2019T3",
+     "paires": 40,
+     "n_ge2": 4,
+     "attendu": 2.981219623217773
+    },
+    {
+     "trimestre": "2019T4",
+     "paires": 38,
+     "n_ge2": 1,
+     "attendu": 2.8321586420568843
+    }
+   ],
+   "numeros_communs": 195,
+   "communs_meme_position": 37,
+   "part_meme_position": 0.18974358974358974,
+   "part_meme_position_attendue": 0.2,
+   "p_permutation": 9.99950002499875e-05,
+   "permutations": 20000,
+   "moyenne_permutation": 22.48815,
+   "numeros_les_plus_partages": {
+    "15": 7,
+    "40": 5,
+    "1": 5,
+    "2": 4,
+    "6": 4,
+    "20": 4,
+    "23": 4,
+    "43": 3
+   }
+  },
+  "balayage": {
+   "debut": "2017-02-08",
+   "fin": "2019-02-18",
+   "paires": 318,
+   "n_ge2": 49,
+   "taux": 0.1540880503144654,
+   "taux_attendu": 0.07453049058044432,
+   "llr": 11.41016829842809,
+   "p_balayage": 0.005988023952095809,
+   "llr_null_q95": 7.749867168221794,
+   "simulations": 500,
+   "pas_grille": 3,
+   "longueur_min": 30
+  },
+  "correction_globale": {
+   "p_analytique": 1.3681931252162465e-06,
+   "tests_batterie": 708,
+   "p_bonferroni_global": 0.0009686807326531025,
+   "p_sidak_global": 0.0009682123749745752,
+   "p_binom_ge2": 2.7906738661361733e-06,
+   "p_binom_ge2_bonferroni": 0.001975797097224411
+  }
+ },
+ "motifs": {
+  "second_tirage": {
+   "n": 1886,
+   "chi2": 851.2216330858961,
+   "ddl": 719,
+   "z": 3.48676817894857,
+   "p": 0.0004652921433652107,
+   "cellule_max": 9,
+   "attendu_cellule": 2.6194444444444445
+  },
+  "premier_tirage_memes_jours": {
+   "n": 1886,
+   "chi2": 680.9565217391305,
+   "ddl": 719,
+   "z": -1.0032306084916367,
+   "p": 0.8422700746166032,
+   "cellule_max": 10,
+   "attendu_cellule": 2.6194444444444445
+  },
+  "blocs_second_tirage": [
+   {
+    "periode": "1990-1995",
+    "n": 554,
+    "chi2": 782.0288808664261,
+    "ddl": 719,
+    "z": 1.662111494395369,
+    "p": 0.05119856817447469,
+    "cellule_max": 6,
+    "attendu_cellule": 0.7694444444444445
+   },
+   {
+    "periode": "1996-2001",
+    "n": 626,
+    "chi2": 733.4888178913739,
+    "ddl": 719,
+    "z": 0.3820793012093865,
+    "p": 0.3456487585248619,
+    "cellule_max": 5,
+    "attendu_cellule": 0.8694444444444445
+   },
+   {
+    "periode": "2002-2007",
+    "n": 626,
+    "chi2": 751.8913738019169,
+    "ddl": 719,
+    "z": 0.8673663519185473,
+    "p": 0.19160478931504502,
+    "cellule_max": 4,
+    "attendu_cellule": 0.8694444444444445
+   },
+   {
+    "periode": "2008-2008",
+    "n": 80,
+    "chi2": 712.0,
+    "ddl": 719,
+    "z": -0.18459443196246145,
+    "p": 0.5665514125020228,
+    "cellule_max": 2,
+    "attendu_cellule": 0.1111111111111111
+   }
+  ],
+  "meme_motif_meme_jour": 0,
+  "meme_motif_attendu": 2.6194444444444445
+ },
+ "fenetre": {
+  "bibliotheque": "msvc_rand",
+  "permutations": 4,
+  "resultats": [
+   {
+    "coincidences": 23,
+    "attendu": 21.49330845505023,
+    "ks_p": 0.9870049857941829
+   },
+   {
+    "coincidences": 22,
+    "attendu": 21.49330845505023,
+    "ks_p": 0.5887119176916862
+   },
+   {
+    "coincidences": 18,
+    "attendu": 21.49330845505023,
+    "ks_p": 0.22518570002604232
+   },
+   {
+    "coincidences": 20,
+    "attendu": 21.49330845505023,
+    "ks_p": 0.9227701638293414
+   }
+  ]
+ }
+}

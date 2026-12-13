@@ -1,0 +1,109 @@
+periode,libelle,n,debut,fin,test,description,statistique,ddl,p,note,p_holm_periode
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,pos1,χ² du chiffre en position 1,9.275059508066649,9.0,0.4122810847548207,,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,pos2,χ² du chiffre en position 2,9.920391430838402,9.0,0.356968385245028,,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,pos3,χ² du chiffre en position 3,11.724147051044696,9.0,0.22931105851817055,,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,pos4,χ² du chiffre en position 4,7.386670193070615,9.0,0.5969290297291483,,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,pos5,χ² du chiffre en position 5,9.275059508066647,9.0,0.41228108475482106,,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,pos6,χ² du chiffre en position 6,10.295953451467867,9.0,0.32706173346560075,,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,pos7,χ² du chiffre en position 7,6.513885215551441,9.0,0.6875864113734171,,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,positions_somme,somme des 7 χ² de position,64.39116635810632,63.0,0.42764924213329614,,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,chiffres_distincts,loi du nombre de chiffres distincts (7 chiffres indépendants),8.775162926670458,5.0,0.11837526476190807,moyenne 5.206 vs 5.217,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,paires_adjacentes,indépendance des positions adjacentes (6 tables 10x10),459.3343387110372,486.0,0.8023318890757688,,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,transitions,transitions chiffre(t) -> chiffre(t+1) par position (7 tables),635.5256577374178,567.0,0.023971105189657907,,0.6472198401207635
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,recouvrement_lag1,"positions identiques avec le tirage précédent (attendu 0,7)",0.6917989417989417,,0.5252645714805935,z = -0.64,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,ks_valeur,"Kolmogorov-Smirnov du nombre Joker sur [0, 10^7)",0.01460024526580267,,0.39208714896430585,,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,collisions,numéros Joker identiques à deux dates,0.0,,1.0,attendu Poisson 0.71,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,nist_frequence_monobit,NIST SP 800-22 : frequence_monobit,,,0.03102367589893798,72818 bits,0.8066155733723874
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,nist_frequence_blocs_M128,NIST SP 800-22 : frequence_blocs_M128,,,0.03119092194190455,72818 bits,0.8066155733723874
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,nist_runs,NIST SP 800-22 : runs,,,0.9487365966789376,72818 bits,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,nist_plus_long_run,NIST SP 800-22 : plus_long_run,,,0.9468198394364565,72818 bits,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,nist_rang_matrices_32x32,NIST SP 800-22 : rang_matrices_32x32,,,0.45703840572114585,72818 bits,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,nist_spectral_dft,NIST SP 800-22 : spectral_dft,,,0.13063680379590914,72818 bits,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,nist_sommes_cumulees_avant,NIST SP 800-22 : sommes_cumulees_avant,,,0.041103675450552934,72818 bits,0.9483107252161449
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,nist_sommes_cumulees_arriere,NIST SP 800-22 : sommes_cumulees_arriere,,,0.039512946884006035,72818 bits,0.9483107252161449
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,nist_entropie_approchee_m8,NIST SP 800-22 : entropie_approchee_m8,,,0.553816498058019,72818 bits,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,nist_complexite_lineaire_M500,NIST SP 800-22 : complexite_lineaire_M500,,,0.954055898005069,72818 bits,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,nist_serie_m8_p1,NIST SP 800-22 : serie_m8_p1,,,0.10248954911117188,72818 bits,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,nist_serie_m8_p2,NIST SP 800-22 : serie_m8_p2,,,0.2126606438874699,72818 bits,1.0
+J0_tous_1999_2026,Joker puis Joker+ (1999-2026),3781,1999-10-20,2026-12-12,nist_complexite_lineaire_totale,NIST SP 800-22 : complexite_lineaire_totale,,,1.0,72818 bits,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,pos1,χ² du chiffre en position 1,4.041666666666667,9.0,0.9086487662294906,,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,pos2,χ² du chiffre en position 2,5.827380952380952,9.0,0.7570627422954063,,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,pos3,χ² du chiffre en position 3,13.684523809523808,9.0,0.1339981662072643,,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,pos4,χ² du chiffre en position 4,6.571428571428571,9.0,0.6816417004019388,,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,pos5,χ² du chiffre en position 5,5.5,9.0,0.7887280055213115,,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,pos6,χ² du chiffre en position 6,4.279761904761905,9.0,0.8920535262424786,,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,pos7,χ² du chiffre en position 7,9.994047619047619,9.0,0.35096730760568207,,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,positions_somme,somme des 7 χ² de position,49.89880952380952,63.0,0.8847398678648583,,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,chiffres_distincts,loi du nombre de chiffres distincts (7 chiffres indépendants),3.063531370055916,5.0,0.6901916349238646,moyenne 5.235 vs 5.217,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,paires_adjacentes,indépendance des positions adjacentes (6 tables 10x10),422.7933272211444,486.0,0.9821775072785428,,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,transitions,transitions chiffre(t) -> chiffre(t+1) par position (7 tables),566.1029056001586,567.0,0.5027337246695788,,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,recouvrement_lag1,"positions identiques avec le tirage précédent (attendu 0,7)",0.6974664679582713,,0.9341034268935047,z = -0.08,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,ks_valeur,"Kolmogorov-Smirnov du nombre Joker sur [0, 10^7)",0.018587930952380982,,0.9710593426310291,,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,collisions,numéros Joker identiques à deux dates,0.0,,1.0,attendu Poisson 0.02,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,nist_frequence_monobit,NIST SP 800-22 : frequence_monobit,,,0.34153322318018664,13133 bits,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,nist_frequence_blocs_M128,NIST SP 800-22 : frequence_blocs_M128,,,0.6273755484079453,13133 bits,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,nist_runs,NIST SP 800-22 : runs,,,0.22880345089476053,13133 bits,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,nist_plus_long_run,NIST SP 800-22 : plus_long_run,,,0.22992700449301176,13133 bits,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,nist_rang_matrices_32x32,NIST SP 800-22 : rang_matrices_32x32,,,0.1667632905958191,13133 bits,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,nist_spectral_dft,NIST SP 800-22 : spectral_dft,,,0.6408995388829666,13133 bits,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,nist_sommes_cumulees_avant,NIST SP 800-22 : sommes_cumulees_avant,,,0.29006931045209017,13133 bits,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,nist_sommes_cumulees_arriere,NIST SP 800-22 : sommes_cumulees_arriere,,,0.34677140968487485,13133 bits,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,nist_entropie_approchee_m8,NIST SP 800-22 : entropie_approchee_m8,,,0.42054359685586507,13133 bits,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,nist_complexite_lineaire_M500,NIST SP 800-22 : complexite_lineaire_M500,,,0.4676220443254736,13133 bits,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,nist_serie_m8_p1,NIST SP 800-22 : serie_m8_p1,,,0.4419775464335603,13133 bits,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,nist_serie_m8_p2,NIST SP 800-22 : serie_m8_p2,,,0.1203512104736984,13133 bits,1.0
+J1_Joker_1999_2006,"Joker, 7 appareils à 10 boules (1999-2006)",672,1999-10-20,2006-03-25,nist_complexite_lineaire_totale,NIST SP 800-22 : complexite_lineaire_totale,,,1.0,13133 bits,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,pos1,χ² du chiffre en position 1,6.674238762687288,9.0,0.6709937692156622,,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,pos2,χ² du chiffre en position 2,8.868535524407926,9.0,0.44949707914541626,,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,pos3,χ² du chiffre en position 3,9.545190913484774,9.0,0.3885418628093698,,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,pos4,χ² du chiffre en position 4,10.492508458192363,9.0,0.31210297467300296,,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,pos5,χ² du chiffre en position 5,10.72450459159014,9.0,0.2950664370694924,,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,pos6,χ² du chiffre en position 6,9.313194780086999,9.0,0.40888026968660934,,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,pos7,χ² du chiffre en position 7,8.781536974383759,9.0,0.457679909742412,,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,positions_somme,somme des 7 χ² de position,64.39971000483325,63.0,0.4273552081673244,,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,chiffres_distincts,loi du nombre de chiffres distincts (7 chiffres indépendants),7.364199612906876,5.0,0.19493245197259051,moyenne 5.189 vs 5.217,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,paires_adjacentes,indépendance des positions adjacentes (6 tables 10x10),460.96981444813895,486.0,0.7868610861584869,,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,transitions,transitions chiffre(t) -> chiffre(t+1) par position (7 tables),574.5755189322124,567.0,0.4037149286452785,,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,recouvrement_lag1,"positions identiques avec le tirage précédent (attendu 0,7)",0.6977756286266924,,0.8985906430736406,z = -0.13,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,ks_valeur,"Kolmogorov-Smirnov du nombre Joker sur [0, 10^7)",0.021232377356210697,,0.30421542518656697,,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,collisions,numéros Joker identiques à deux dates,0.0,,1.0,attendu Poisson 0.21,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,nist_frequence_monobit,NIST SP 800-22 : frequence_monobit,,,0.053529127603920534,39974 bits,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,nist_frequence_blocs_M128,NIST SP 800-22 : frequence_blocs_M128,,,0.060696266613300145,39974 bits,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,nist_runs,NIST SP 800-22 : runs,,,0.46437036633548623,39974 bits,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,nist_plus_long_run,NIST SP 800-22 : plus_long_run,,,0.6589939946322415,39974 bits,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,nist_rang_matrices_32x32,NIST SP 800-22 : rang_matrices_32x32,,,0.31673441487283044,39974 bits,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,nist_spectral_dft,NIST SP 800-22 : spectral_dft,,,0.5013248390211517,39974 bits,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,nist_sommes_cumulees_avant,NIST SP 800-22 : sommes_cumulees_avant,,,0.06874275255988088,39974 bits,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,nist_sommes_cumulees_arriere,NIST SP 800-22 : sommes_cumulees_arriere,,,0.10705824128748855,39974 bits,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,nist_entropie_approchee_m8,NIST SP 800-22 : entropie_approchee_m8,,,0.6327794185873733,39974 bits,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,nist_complexite_lineaire_M500,NIST SP 800-22 : complexite_lineaire_M500,,,0.17789244775326574,39974 bits,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,nist_serie_m8_p1,NIST SP 800-22 : serie_m8_p1,,,0.39950280973723235,39974 bits,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,nist_serie_m8_p2,NIST SP 800-22 : serie_m8_p2,,,0.6770810713572287,39974 bits,1.0
+J2_JokerPlus_2006_2020,"Joker+, avant le passage présumé à l'électronique (2006-2020)",2069,2006-03-29,2020-04-18,nist_complexite_lineaire_totale,NIST SP 800-22 : complexite_lineaire_totale,,,0.125,39974 bits,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,pos1,χ² du chiffre en position 1,6.4423076923076925,9.0,0.6949629906686553,,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,pos2,χ² du chiffre en position 2,9.346153846153847,9.0,0.40595399671910143,,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,pos3,χ² du chiffre en position 3,10.884615384615385,9.0,0.28370099709835317,,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,pos4,χ² du chiffre en position 4,5.461538461538462,9.0,0.7923634390188599,,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,pos5,χ² du chiffre en position 5,12.192307692307692,9.0,0.2026837841538987,,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,pos6,χ² du chiffre en position 6,5.519230769230768,9.0,0.7869030869794296,,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,pos7,χ² du chiffre en position 7,4.673076923076923,9.0,0.8618254485643279,,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,positions_somme,somme des 7 χ² de position,54.51923076923077,63.0,0.7679887375031809,,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,chiffres_distincts,loi du nombre de chiffres distincts (7 chiffres indépendants),7.519860988853227,5.0,0.18475784470067866,moyenne 5.221 vs 5.217,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,paires_adjacentes,indépendance des positions adjacentes (6 tables 10x10),471.64386851938036,486.0,0.6713515846707641,,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,transitions,transitions chiffre(t) -> chiffre(t+1) par position (7 tables),557.3338533242282,567.0,0.6059826107528196,,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,recouvrement_lag1,"positions identiques avec le tirage précédent (attendu 0,7)",0.6775745909528392,,0.36245066142054916,z = -0.91,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,ks_valeur,"Kolmogorov-Smirnov du nombre Joker sur [0, 10^7)",0.019951765384615405,,0.7943280119179754,,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,collisions,numéros Joker identiques à deux dates,0.0,,1.0,attendu Poisson 0.05,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,nist_frequence_monobit,NIST SP 800-22 : frequence_monobit,,,0.5354708871494354,19711 bits,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,nist_frequence_blocs_M128,NIST SP 800-22 : frequence_blocs_M128,,,0.021388395350901316,19711 bits,0.5774866744743355
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,nist_runs,NIST SP 800-22 : runs,,,0.9510641206833281,19711 bits,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,nist_plus_long_run,NIST SP 800-22 : plus_long_run,,,0.38447793813355163,19711 bits,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,nist_rang_matrices_32x32,NIST SP 800-22 : rang_matrices_32x32,,,0.6156247914751839,19711 bits,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,nist_spectral_dft,NIST SP 800-22 : spectral_dft,,,0.5443570701000725,19711 bits,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,nist_sommes_cumulees_avant,NIST SP 800-22 : sommes_cumulees_avant,,,0.4094223404850831,19711 bits,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,nist_sommes_cumulees_arriere,NIST SP 800-22 : sommes_cumulees_arriere,,,0.11818082793729676,19711 bits,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,nist_entropie_approchee_m8,NIST SP 800-22 : entropie_approchee_m8,,,0.34153582853744663,19711 bits,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,nist_complexite_lineaire_M500,NIST SP 800-22 : complexite_lineaire_M500,,,0.7490796074684452,19711 bits,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,nist_serie_m8_p1,NIST SP 800-22 : serie_m8_p1,,,0.055704350786890865,19711 bits,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,nist_serie_m8_p2,NIST SP 800-22 : serie_m8_p2,,,0.6476332608971956,19711 bits,1.0
+J3_JokerPlus_2020_2026,"Joker+ / Numéro 7, électronique présumé (2020-2026)",1040,2020-04-20,2026-12-12,nist_complexite_lineaire_totale,NIST SP 800-22 : complexite_lineaire_totale,,,0.5,19711 bits,1.0

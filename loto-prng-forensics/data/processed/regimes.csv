@@ -1,0 +1,8 @@
+code,label,start,end,k_main,has_complementary,has_chance,schedule,note
+R1,6/49+C hebdomadaire,1976-05-19,1984-03-07,6,True,False,WED,"Un tirage par semaine, le mercredi (parfois jeudi, une fois vendredi)."
+R2,6/49+C bihebdomadaire,1984-03-10,1990-09-08,6,True,False,"WED,SAT",Ajout du tirage du samedi (premier samedi observé : 10/03/1984).
+R3,6/49+C double tirage,1990-09-12,2008-10-04,6,True,False,"WED,SAT","Deux tirages successifs (1er et 2e) le même jour, mercredi et samedi."
+R4,5/49+Chance,2008-10-06,2017-03-04,5,False,True,"MON,WED,SAT",Nouveau Loto : 5 numéros sur 49 + numéro Chance sur 10.
+R5,5/49+Chance (2017),2017-03-06,2019-02-25,5,False,True,"MON,WED,SAT","Même tirage ; nouvelle grille de gains, codes gagnants."
+R6,5/49+Chance (2019),2019-02-27,2019-11-02,5,False,True,"MON,WED,SAT",Même tirage ; archive FDJ distincte.
+R7,5/49+Chance + 2nd tirage,2019-11-06,,5,False,True,"MON,WED,SAT",Tirage principal + 2nd tirage 5/49 sans numéro Chance (publié trié).

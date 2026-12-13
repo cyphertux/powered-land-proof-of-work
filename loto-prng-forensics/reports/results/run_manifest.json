@@ -1,0 +1,66 @@
+{
+ "version": "1.0.0",
+ "config": {
+  "seed": 20261212,
+  "jobs": 4,
+  "sims_ref": 20000,
+  "sims_main": 10000,
+  "sims_sub": 2000,
+  "sims_periods": 2000,
+  "nist_sims": 100,
+  "power_reps": 20,
+  "power_nist_reps": 4,
+  "joker_perm": 2000,
+  "window_half_width": 7200,
+  "followup_perm": 20000,
+  "followup_scan_sims": 500,
+  "window_calib_perm": 4,
+  "skip_power": false,
+  "skip_seeds": false,
+  "quick": false
+ },
+ "durees_s": {
+  "donnees": 3.1,
+  "batterie": 379.2,
+  "nist": 61.2,
+  "periodes": 7.2,
+  "codes_joker": 11.3,
+  "puissance": 146.0,
+  "graines": 39.0,
+  "suivi": 67.3
+ },
+ "duree_totale_s": 714.3,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5",
+ "plateforme": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "date_execution": "2026-12-13 01:09:01",
+ "sources": [
+  {
+   "source_file": "loto.csv",
+   "rows": 4858,
+   "sha256": "4444f46a5e3350c96f18a287cdf83f9deaf3d62dce9bd42188808b8fa373a483"
+  },
+  {
+   "source_file": "nouveau_loto.csv",
+   "rows": 1317,
+   "sha256": "0823a148e8d177daf2b0c4f0a586bb14ccc4b2b2dba112a7b958ec76b09d8d66"
+  },
+  {
+   "source_file": "loto2017.csv",
+   "rows": 310,
+   "sha256": "bb94c49747b0b8412f6461e0b6d40f811e411499ec0657f540f9dbdd4c503472"
+  },
+  {
+   "source_file": "loto_201902.csv",
+   "rows": 107,
+   "sha256": "3bdfb1024ae42a44d4b29e92a5c049a7240cae707c7c099a948bf87013fd53da"
+  },
+  {
+   "source_file": "loto_201911.csv",
+   "rows": 1112,
+   "sha256": "9f5647e839423cca88f8f729377f2455a601551959e311049a36b2679ac3a3d7"
+  }
+ ],
+ "scipy": "1.18.1"
+}

@@ -1,0 +1,24 @@
+entry,label,family,expectation,reps,taux_batterie,taux_analytique,taux_complexite_lineaire,taux_nist,taux_global,p_wy_mediane,p_analytique_bonf_mediane,stat_la_plus_sensible
+ideal,"Modèle nul (PCG64, Fisher-Yates vectorisé)",contrôle,non détecté,20,0.05,0.0,0.0,0.25,0.0,0.5884455777211139,0.7028456709030536,u.chi2_pos3
+chacha_fy,ChaCha20 + Fisher-Yates,CSPRNG,non détecté,20,0.1,0.1,0.05,0.0,0.1,0.5487225638718064,0.4490995326159659,l.dft3_within
+sha256_rej,SHA-256 CTR + rejet,CSPRNG/DRBG,non détecté,20,0.1,0.05,0.05,0.0,0.1,0.4088545572721364,0.8020208365330834,u.chi2_pos2
+mt_sample,MT19937 + random.sample (Python),PRNG F2-linéaire,non détecté,20,0.0,0.1,0.05,0.0,0.05,0.5445477726113694,0.7900846139260238,l.dft3_within
+pcg_choice,PCG64 + Generator.choice (numpy),PRNG (LCG permuté),non détecté,20,0.1,0.05,0.05,0.25,0.15,0.5138243087845608,0.7804747826740829,i.runs_numbers_sumz2
+xoshiro_fy,xoshiro256** + Fisher-Yates,PRNG F2-linéaire brouillé,non détecté,20,0.05,0.1,0.0,0.0,0.05,0.5762461876906155,0.7296566727017304,u.chi2_pos4
+philox_float,Philox4x64 + échelle flottante,PRNG à compteur,non détecté,20,0.1,0.1,0.1,0.0,0.15,0.324108794560272,0.8037183288473602,l.dft2_within
+minstd_float,MINSTD + échelle flottante,LCG premier,non détecté,20,0.05,0.1,0.0,0.0,0.05,0.43652817359132046,0.8235326744563096,i.overlap_chi2_lag1
+msvc_mod,rand() MSVC + modulo,LCG 2^32 tronqué,biais modulo infime,20,0.0,0.0,0.05,0.0,0.0,0.387955602219889,0.6861420547045778,t.cusum_max
+xorshift128_mod,xorshift128 + modulo,PRNG F2-linéaire,complexité linéaire,20,0.05,0.0,0.0,0.0,0.05,0.4887005649717514,0.9092234008102221,u.maxz_balls
+xorshift32_mod,xorshift32 + modulo,PRNG F2-linéaire,complexité linéaire,20,0.1,0.1,0.15,0.0,0.05,0.39875506224688767,0.6635578470836986,t.pettitt_sum
+lcg32_mod,LCG32 état complet + modulo,LCG 2^32,bits faibles périodiques,20,1.0,1.0,0.0,0.25,1.0,0.004699765011749413,9.754067140279612e-268,c.chi2_transition
+xorshift32_fymod,xorshift32 + Fisher-Yates modulo (sans rejet),PRNG F2-linéaire,complexité linéaire <= 32,20,0.1,0.15,1.0,0.0,1.0,0.46027698615069246,0.44431250257443966,o.chi2_ascents
+lcg32_fymod,LCG32 état complet + Fisher-Yates modulo,LCG 2^32,parité de Chance figée,20,1.0,1.0,1.0,1.0,1.0,0.003649817509124544,0.0,u.chi2_balls
+lcg16_mod,LCG16 + modulo,LCG minuscule,période courte,20,1.0,1.0,0.0,0.25,1.0,0.004549772511374431,4.659723889723707e-277,o.mi_consec
+randu_float,RANDU + échelle flottante,LCG défectueux,réseau 3D (15 plans),20,1.0,0.05,0.0,0.0,1.0,0.004849757512124394,0.559487678394923,b.coll4
+mt_reseed16,MT19937 réinitialisé à chaque tirage (graine 16 bits),graine faible,collisions,20,1.0,0.05,0.0,0.0,1.0,0.004899755012249388,0.23132748231430383,b.repeat_sets
+mt_reseed_date,MT19937 réinitialisé avec la date (AAAAMMJJ),graine prévisible,invisible statistiquement,20,0.0,0.0,0.0,0.0,0.0,0.6528423578821059,1.0,s.chi2_odd
+bias_half_2,Boules pondérées ±2 % (24 vs 25 boules),biais physique,?,20,0.0,0.0,0.0,0.0,0.0,0.4058297085145743,0.45318708980910394,e.block2_chance
+bias_half_5,Boules pondérées ±5 %,biais physique,?,20,0.5,0.55,0.0,0.0,0.5,0.07614619269036549,0.033655799286253285,u.chi2_balls
+bias_half_10,Boules pondérées ±10 %,biais physique,?,20,1.0,1.0,0.0,0.0,1.0,0.004849757512124394,2.4962522674830576e-17,u.chi2_balls
+bias_linear_10,Poids linéaire en fonction du numéro (±10 %),biais physique,?,20,0.95,0.95,0.05,0.0,0.95,0.004949752512374382,6.686467662112201e-06,u.chi2_balls
+bias_one_20,Une boule 20 % plus « probable »,biais physique,?,20,0.2,0.25,0.0,0.0,0.1,0.19184040797960103,0.19878845537409368,u.maxz_balls

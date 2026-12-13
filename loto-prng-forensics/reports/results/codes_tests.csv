@@ -1,0 +1,46 @@
+test,description,statistique,ddl,p,note,p_holm
+lettres,χ² d'uniformité des lettres A–V (V pondérée par sa part de plage),33.309325772259996,21.0,0.042897723962025396,,1.0
+ks_index,Kolmogorov-Smirnov de l'index du code sur la plage aléatoire,0.009598088130232996,,0.1281247812823041,,1.0
+chiffre_pos1,χ² d'uniformité du chiffre en position 1 (codes A–U),8.338935574229692,9.0,0.5003832716051131,,1.0
+chiffre_pos2,χ² d'uniformité du chiffre en position 2 (codes A–U),6.805322128851541,9.0,0.6573799523483108,,1.0
+chiffre_pos3,χ² d'uniformité du chiffre en position 3 (codes A–U),6.275910364145658,9.0,0.7120178833627004,,1.0
+chiffre_pos4,χ² d'uniformité du chiffre en position 4 (codes A–U),9.201680672268907,9.0,0.4188695792686757,,1.0
+chiffre_pos5,χ² d'uniformité du chiffre en position 5 (codes A–U),1.526610644257703,9.0,0.9969444994639716,,1.0
+chiffre_pos6,χ² d'uniformité du chiffre en position 6 (codes A–U),3.07563025210084,9.0,0.9612207692988441,,1.0
+chiffre_pos7,χ² d'uniformité du chiffre en position 7 (codes A–U),3.4677871148459385,9.0,0.9428366383491386,,1.0
+chiffre_pos8,χ² d'uniformité du chiffre en position 8 (codes A–U),13.382352941176473,9.0,0.14605456928254182,,1.0
+chiffres_somme,somme des 8 χ² de position (codes A–U),52.07422969187675,72.0,0.9630667130441873,,1.0
+chiffres_paires,indépendance des chiffres adjacents (7 tables 10x10),593.137602808794,567.0,0.21643727945244798,,1.0
+controle_luhn,dernier chiffre = clé « luhn » des 7 premiers (attendu 10 %),0.09859943977591036,,0.5882908706759685,,1.0
+controle_somme_mod10,dernier chiffre = clé « somme_mod10 » des 7 premiers (attendu 10 %),0.09887955182072829,,0.667682174040118,,1.0
+controle_complement_somme_mod10,dernier chiffre = clé « complement_somme_mod10 » des 7 premiers (attendu 10 %),0.1,,1.0,,1.0
+controle_ponderee_2a8_mod11_mod10,dernier chiffre = clé « ponderee_2a8_mod11_mod10 » des 7 premiers (attendu 10 %),0.10161064425770308,,0.5287778580417488,,1.0
+controle_ponderee_1a7_mod10,dernier chiffre = clé « ponderee_1a7_mod10 » des 7 premiers (attendu 10 %),0.09474789915966386,,0.03654640695304131,,1.0
+modulo_2,χ² d'uniformité de l'index modulo 2,3.432988304879688,1.0,0.06390636915869581,,1.0
+modulo_3,χ² d'uniformité de l'index modulo 3,2.603710176098938,2.0,0.2720266912106857,,1.0
+modulo_4,χ² d'uniformité de l'index modulo 4,5.003091813415781,3.0,0.17157088647438032,,1.0
+modulo_5,χ² d'uniformité de l'index modulo 5,3.856432316171528,4.0,0.425784154698822,,1.0
+modulo_7,χ² d'uniformité de l'index modulo 7,8.110229869606131,6.0,0.23013833887376708,,1.0
+modulo_8,χ² d'uniformité de l'index modulo 8,6.489850786396021,7.0,0.48385125133627693,,1.0
+modulo_16,χ² d'uniformité de l'index modulo 16,12.698212125285657,15.0,0.6255952176830732,,1.0
+modulo_32,χ² d'uniformité de l'index modulo 32,25.38808979701573,31.0,0.7500944199787838,,1.0
+modulo_64,χ² d'uniformité de l'index modulo 64,57.79674687457992,63.0,0.6616982633543387,,1.0
+modulo_128,χ² d'uniformité de l'index modulo 128,117.54671326791234,127.0,0.7144498820411465,,1.0
+modulo_256,χ² d'uniformité de l'index modulo 256,268.6724022045974,255.0,0.26620660477567804,,1.0
+modulo_1000,χ² d'uniformité de l'index modulo 1000,1021.9865573329748,999.0,0.2997057432189893,,1.0
+ordre_publication,tau de Kendall moyen entre rang de publication et valeur du code,0.0024271491897391168,,0.7024650449395957,z = 0.38,1.0
+serie_lag1,corrélation entre codes successifs (plage aléatoire),-0.009938239449478348,,0.22547098731292686,,1.0
+collisions,codes identiques tirés à deux dates (plage aléatoire),0.0,,1.0,attendu Poisson 0.051,1.0
+nist_frequence_monobit,NIST SP 800-22 : frequence_monobit,,,0.5361754992397559,452228 bits,1.0
+nist_frequence_blocs_M128,NIST SP 800-22 : frequence_blocs_M128,,,0.11226020488568221,452228 bits,1.0
+nist_runs,NIST SP 800-22 : runs,,,0.6452203219986689,452228 bits,1.0
+nist_plus_long_run,NIST SP 800-22 : plus_long_run,,,0.488929081520736,452228 bits,1.0
+nist_rang_matrices_32x32,NIST SP 800-22 : rang_matrices_32x32,,,0.39156188397088926,452228 bits,1.0
+nist_spectral_dft,NIST SP 800-22 : spectral_dft,,,0.3584231521279939,452228 bits,1.0
+nist_sommes_cumulees_avant,NIST SP 800-22 : sommes_cumulees_avant,,,0.44602062400713716,452228 bits,1.0
+nist_sommes_cumulees_arriere,NIST SP 800-22 : sommes_cumulees_arriere,,,0.6015543762614266,452228 bits,1.0
+nist_entropie_approchee_m8,NIST SP 800-22 : entropie_approchee_m8,,,0.13601621275148212,452228 bits,1.0
+nist_complexite_lineaire_M500,NIST SP 800-22 : complexite_lineaire_M500,,,0.6449843345534221,452228 bits,1.0
+nist_serie_m8_p1,NIST SP 800-22 : serie_m8_p1,,,0.04426459925780959,452228 bits,1.0
+nist_serie_m8_p2,NIST SP 800-22 : serie_m8_p2,,,0.1127954732857724,452228 bits,1.0
+nist_complexite_lineaire_totale,NIST SP 800-22 : complexite_lineaire_totale,,,1.0,452228 bits,1.0
