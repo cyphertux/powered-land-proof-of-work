@@ -37,7 +37,7 @@ figcaption { color: var(--ink2); font-size: 13px; margin-top: 6px; }
 .box { background: var(--box); border-left: 4px solid var(--accent); padding: 14px 20px; margin: 18px 0; }
 .box h4 { margin: 0 0 6px; font-size: 16px; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em;
-       background: #f3f3f3; padding: 1px 4px; border-radius: 3px; }
+       background: #f3f3f3; padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere; }
 pre { background: #f6f6f6; padding: 12px 14px; overflow-x: auto; font-size: 13px; border-radius: 4px; }
 pre code { background: none; padding: 0; }
 a { color: #1b64be; }
